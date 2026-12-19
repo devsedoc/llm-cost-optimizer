@@ -2,7 +2,7 @@
 
 A free tool for teams that pay for LLM APIs. Describe your workload and it shows what you spend each month, what you could spend, and which changes get you there.
 
-Work in progress. So far the repo has the price data for six providers, with a source for every price in [PRICING_SOURCES.md](PRICING_SOURCES.md).
+Work in progress. So far the repo has the cost engine (`src/lib/engine.ts`) and its data. Every price is listed in [PRICING_SOURCES.md](PRICING_SOURCES.md), and [MODEL_TIERS.md](MODEL_TIERS.md) explains how models are rated.
 
 ## Quick start
 
@@ -23,4 +23,4 @@ npm run typecheck
 npm test
 ```
 
-After changing a price in `src/lib/pricing`, run `npm run docs:pricing` to update PRICING_SOURCES.md.
+After changing a price or a model score, run `npm run docs` to update PRICING_SOURCES.md and MODEL_TIERS.md.

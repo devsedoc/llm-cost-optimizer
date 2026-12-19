@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "docs:pricing": "node scripts/write-pricing-sources.ts"
+    "docs": "node scripts/write-docs.ts"
   },
   "dependencies": {
     "next": "16.5.3",

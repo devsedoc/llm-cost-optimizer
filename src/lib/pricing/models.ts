@@ -140,6 +140,7 @@ export const MODELS: Model[] = [
     name: "Claude Haiku 4.5",
     provider: "anthropic",
     role: null,
+    minCacheTokens: 4096,
     price: usd(1, 5, 0.1, 1.25),
     batch: usd(0.5, 2.5, 0.05, 0.625),
   },

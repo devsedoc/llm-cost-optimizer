@@ -8,7 +8,10 @@ export const PROVIDERS: Provider[] = [
     id: "openai",
     name: "OpenAI",
     pricingUrl: "https://developers.openai.com/api/docs/pricing",
-    supportingUrls: [],
+    supportingUrls: [
+      "https://developers.openai.com/api/docs/guides/prompt-caching",
+    ],
+    cache: { minTokens: 1024, lifetimeMinutes: 30 },
     notes: [
       "Cache write is the 30-minute write rate, the cheaper of the two published.",
       "Requests above 272,000 input tokens pay the long-context rate on every token.",
@@ -21,18 +24,24 @@ export const PROVIDERS: Provider[] = [
     pricingUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
     supportingUrls: [
       "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
     ],
+    cache: { minTokens: 1024, lifetimeMinutes: 5 },
     notes: [
       "Cache write is the 5-minute write rate.",
       "Batch is 50% off and stacks with caching, so batch cache prices are half the standard ones.",
       "Claude Haiku 5.5 costs more for prompts over 100,000 tokens.",
+      "The newest models can cache prefixes from 512 tokens. The engine uses 1,024, and 4,096 for Haiku 4.5.",
     ],
   },
   {
     id: "google",
     name: "Google Gemini",
     pricingUrl: "https://ai.google.dev/gemini-api/docs/pricing",
-    supportingUrls: [],
+    supportingUrls: [
+      "https://aistudio.google.com/docs/caching",
+    ],
+    cache: { minTokens: 4096, lifetimeMinutes: 5 },
     notes: [
       "From 2027-01-12, cache writes on Gemini 4 models will cost 1.25x the input price. Until then they cost the normal input price.",
       "Gemini 2.5 Flash-Lite cached reads cost the same in batch as in standard.",
@@ -44,18 +53,29 @@ export const PROVIDERS: Provider[] = [
     id: "mistral",
     name: "Mistral",
     pricingUrl: "https://docs.mistral.ai/inference/pricing",
-    supportingUrls: ["https://docs.mistral.ai/inference/batch-processing"],
-    notes: ["These are global endpoint prices. Regional inference costs 10% more."],
+    supportingUrls: [
+      "https://docs.mistral.ai/inference/batch-processing",
+      "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+    ],
+    cache: { minTokens: 64, lifetimeMinutes: 5 },
+    notes: [
+      "These are global endpoint prices. Regional inference costs 10% more.",
+      "No cache lifetime is published. The engine assumes five minutes.",
+    ],
   },
   {
     id: "deepseek",
     name: "DeepSeek",
     pricingUrl: "https://api-docs.deepseek.com/quick_start/pricing/",
-    supportingUrls: [],
+    supportingUrls: [
+      "https://api-docs.deepseek.com/guides/kv_cache",
+    ],
+    cache: { minTokens: 1024, lifetimeMinutes: 60 },
     notes: [
       "DeepSeek lists two chat models, so there is no mid-tier entry.",
       "The main price is the peak rate. Off-peak is half of it.",
       "No batch discount is published.",
+      "No minimum prefix or exact cache lifetime is published, only 'a few hours to a few days'. The engine assumes 1,024 tokens and one hour.",
     ],
   },
   {
@@ -66,6 +86,7 @@ export const PROVIDERS: Provider[] = [
       "https://console.groq.com/docs/prompt-caching",
       "https://console.groq.com/docs/batch",
     ],
+    cache: { minTokens: 1024, lifetimeMinutes: 120 },
     notes: [
       "Cached input is 50% off, and batch is 50% off.",
       "The two do not stack: batch tokens are billed at the batch rate even on a cache hit.",

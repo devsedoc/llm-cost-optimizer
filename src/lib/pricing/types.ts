@@ -24,6 +24,8 @@ export interface Provider {
   pricingUrl: string;
   /** Extra official pages that back up the caching or batch rules. */
   supportingUrls: string[];
+  /** Shortest prefix the provider will cache, and how long we assume it stays cached. */
+  cache: { minTokens: number; lifetimeMinutes: number };
   notes: string[];
 }
 
@@ -34,6 +36,8 @@ export interface Model {
   /** Null for older models that people still run but we never recommend. */
   role: ModelRole | null;
   price: TokenPrices;
+  /** Set when the model needs a longer prefix than the provider's usual minimum. */
+  minCacheTokens?: number;
   /** Null when the provider publishes no batch discount. */
   batch: TokenPrices | null;
   /** Higher rates that replace `price` and `batch` above an input-size threshold. */

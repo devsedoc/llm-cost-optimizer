@@ -43,6 +43,7 @@ export function renderPricingSources(
       .filter((model) => model.provider === provider.id)
       .flatMap((model) => modelLines(model, source));
     const notes = [
+      `Caching needs a repeated prefix of at least ${provider.cache.minTokens.toLocaleString("en-US")} tokens. The engine assumes it stays cached for ${provider.cache.lifetimeMinutes} minutes.`,
       ...provider.notes,
       ...provider.supportingUrls.map((url) => `Also checked: ${url}`),
     ].map((note) => `- ${note}`);
@@ -52,7 +53,7 @@ export function renderPricingSources(
   return [
     "# Pricing sources",
     "",
-    "Every price the cost engine uses, in USD per 1 million tokens. `npm run docs:pricing` generates this file from `src/lib/pricing`, and a test fails if the two drift apart.",
+    "Every price the cost engine uses, in USD per 1 million tokens. `npm run docs` generates this file from `src/lib/pricing`, and a test fails if the two drift apart.",
     "",
     ...sections,
   ].join("\n");

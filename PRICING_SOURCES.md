@@ -1,6 +1,6 @@
 # Pricing sources
 
-Every price the cost engine uses, in USD per 1 million tokens. `npm run docs:pricing` generates this file from `src/lib/pricing`, and a test fails if the two drift apart.
+Every price the cost engine uses, in USD per 1 million tokens. `npm run docs` generates this file from `src/lib/pricing`, and a test fails if the two drift apart.
 
 ## OpenAI
 
@@ -48,9 +48,11 @@ Every price the cost engine uses, in USD per 1 million tokens. `npm run docs:pri
 
 Notes:
 
+- Caching needs a repeated prefix of at least 1,024 tokens. The engine assumes it stays cached for 30 minutes.
 - Cache write is the 30-minute write rate, the cheaper of the two published.
 - Requests above 272,000 input tokens pay the long-context rate on every token.
 - No cached batch rate is listed for GPT-4o, GPT-4o mini or GPT-4.1, so the engine applies none.
+- Also checked: https://developers.openai.com/api/docs/guides/prompt-caching
 
 ## Anthropic
 
@@ -85,10 +87,13 @@ Notes:
 
 Notes:
 
+- Caching needs a repeated prefix of at least 1,024 tokens. The engine assumes it stays cached for 5 minutes.
 - Cache write is the 5-minute write rate.
 - Batch is 50% off and stacks with caching, so batch cache prices are half the standard ones.
 - Claude Haiku 5.5 costs more for prompts over 100,000 tokens.
+- The newest models can cache prefixes from 512 tokens. The engine uses 1,024, and 4,096 for Haiku 4.5.
 - Also checked: https://platform.claude.com/docs/en/build-with-claude/batch-processing
+- Also checked: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
 
 ## Google Gemini
 
@@ -115,10 +120,12 @@ Notes:
 
 Notes:
 
+- Caching needs a repeated prefix of at least 4,096 tokens. The engine assumes it stays cached for 5 minutes.
 - From 2027-01-12, cache writes on Gemini 4 models will cost 1.25x the input price. Until then they cost the normal input price.
 - Gemini 2.5 Flash-Lite cached reads cost the same in batch as in standard.
 - Hourly cache storage fees on the Flash-Lite models are not modelled.
 - Gemini 3.6 and 3.8 Flash are left out because their prices double on 2027-01-01.
+- Also checked: https://aistudio.google.com/docs/caching
 
 ## Mistral
 
@@ -137,8 +144,11 @@ Notes:
 
 Notes:
 
+- Caching needs a repeated prefix of at least 64 tokens. The engine assumes it stays cached for 5 minutes.
 - These are global endpoint prices. Regional inference costs 10% more.
+- No cache lifetime is published. The engine assumes five minutes.
 - Also checked: https://docs.mistral.ai/inference/batch-processing
+- Also checked: https://docs.mistral.ai/inference/conversations/advanced/prompt-caching
 
 ## DeepSeek
 
@@ -153,9 +163,12 @@ Notes:
 
 Notes:
 
+- Caching needs a repeated prefix of at least 1,024 tokens. The engine assumes it stays cached for 60 minutes.
 - DeepSeek lists two chat models, so there is no mid-tier entry.
 - The main price is the peak rate. Off-peak is half of it.
 - No batch discount is published.
+- No minimum prefix or exact cache lifetime is published, only 'a few hours to a few days'. The engine assumes 1,024 tokens and one hour.
+- Also checked: https://api-docs.deepseek.com/guides/kv_cache
 
 ## Groq (open-weight models)
 
@@ -168,6 +181,7 @@ Notes:
 
 Notes:
 
+- Caching needs a repeated prefix of at least 1,024 tokens. The engine assumes it stays cached for 120 minutes.
 - Cached input is 50% off, and batch is 50% off.
 - The two do not stack: batch tokens are billed at the batch rate even on a cache hit.
 - Only two general-purpose production models have public prices, so there is no mid-tier entry. Qwen3.8-27B is a preview model and Llama is contact-sales.

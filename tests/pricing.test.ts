@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { MODELS } from "@/lib/pricing/models";
 import { PRICES_CHECKED_ON, PROVIDERS } from "@/lib/pricing/providers";
 import { renderPricingSources } from "@/lib/pricing/sources-doc";
+import { renderModelTiers } from "@/lib/tiers";
 
 describe("pricing data", () => {
   it("has a flagship and a smallest model for all six providers", () => {
@@ -36,8 +37,11 @@ describe("pricing data", () => {
     }
   });
 
-  it("matches PRICING_SOURCES.md", () => {
-    const file = readFileSync("PRICING_SOURCES.md", "utf8").replaceAll("\r\n", "\n");
-    expect(file).toBe(renderPricingSources(PROVIDERS, MODELS, PRICES_CHECKED_ON));
+  it("matches the generated Markdown files", () => {
+    const read = (file: string) => readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+    expect(read("PRICING_SOURCES.md")).toBe(
+      renderPricingSources(PROVIDERS, MODELS, PRICES_CHECKED_ON),
+    );
+    expect(read("MODEL_TIERS.md")).toBe(renderModelTiers());
   });
 });
