@@ -6,6 +6,8 @@ import { MODELS } from "@/lib/pricing/models";
 import { PROVIDERS } from "@/lib/pricing/providers";
 import {
   blankDraft,
+  editDraft,
+  isBlank,
   parseDraft,
   QUALITY_LABELS,
   TASK_LABELS,
@@ -13,6 +15,7 @@ import {
   type DraftField,
 } from "@/lib/workload";
 import { Bill } from "./bill";
+import { DescribeBox } from "./describe-box";
 import { NumberField, SelectField } from "./fields";
 import { useDrafts } from "./use-drafts";
 
@@ -38,11 +41,7 @@ const EXAMPLE: Draft[] = [
   },
 ];
 
-function isBlank(draft: Draft): boolean {
-  return !draft.requestsPerMonth && !draft.inputTokens && !draft.outputTokens;
-}
-
-export function WorkloadForm() {
+export function WorkloadForm({ canDescribe }: { canDescribe: boolean }) {
   const [drafts, setDrafts] = useDrafts();
   const rows = drafts.map((draft) => ({ id: draft.id, line: parseDraft(draft).line }));
   const total = rows
@@ -51,51 +50,54 @@ export function WorkloadForm() {
 
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-      <form onSubmit={(event) => event.preventDefault()}>
-        <div className="flex min-h-11 items-center justify-between gap-6">
-          <h2 className="text-xl font-medium">Your workload</h2>
-          {/* Hidden once someone has typed, so it can't wipe their work. */}
-          {drafts.every(isBlank) && (
-            <button type="button" className="link min-h-11" onClick={() => setDrafts(EXAMPLE)}>
-              Fill in an example
-            </button>
-          )}
-        </div>
+      <div>
+        {canDescribe && <DescribeBox drafts={drafts} setDrafts={setDrafts} />}
+        <form onSubmit={(event) => event.preventDefault()}>
+          <div className="flex min-h-11 items-center justify-between gap-6">
+            <h2 className="text-xl font-medium">Your workload</h2>
+            {/* Hidden once someone has typed, so it can't wipe their work. */}
+            {drafts.every(isBlank) && (
+              <button type="button" className="link min-h-11" onClick={() => setDrafts(EXAMPLE)}>
+                Fill in an example
+              </button>
+            )}
+          </div>
 
-        <ol className="mt-4">
-          {drafts.map((draft, index) => (
-            <li key={draft.id} className="border-t border-line pt-6 pb-10">
-              <LineFields
-                draft={draft}
-                number={index + 1}
-                onChange={(changed) =>
-                  setDrafts(drafts.map((d) => (d.id === changed.id ? changed : d)))
-                }
-                onRemove={() => {
-                  const rest = drafts.filter((d) => d.id !== draft.id);
-                  setDrafts(rest.length > 0 ? rest : [blankDraft(crypto.randomUUID())]);
-                }}
-              />
-            </li>
-          ))}
-        </ol>
+          <ol className="mt-4">
+            {drafts.map((draft, index) => (
+              <li key={draft.id} className="border-t border-line pt-6 pb-10">
+                <LineFields
+                  draft={draft}
+                  number={index + 1}
+                  onChange={(changed) =>
+                    setDrafts(drafts.map((d) => (d.id === changed.id ? changed : d)))
+                  }
+                  onRemove={() => {
+                    const rest = drafts.filter((d) => d.id !== draft.id);
+                    setDrafts(rest.length > 0 ? rest : [blankDraft(crypto.randomUUID())]);
+                  }}
+                />
+              </li>
+            ))}
+          </ol>
 
-        <button
-          type="button"
-          className="h-11 rounded-lg border border-line-strong px-4 font-medium transition-colors hover:bg-raised"
-          onClick={() => setDrafts([...drafts, blankDraft(crypto.randomUUID())])}
-        >
-          Add another use of AI
-        </button>
+          <button
+            type="button"
+            className="h-11 rounded-lg border border-line-strong px-4 font-medium transition-colors hover:bg-raised"
+            onClick={() => setDrafts([...drafts, blankDraft(crypto.randomUUID())])}
+          >
+            Add another use of AI
+          </button>
 
-        {/* On small screens the bill is below the form, so keep its total in view. */}
-        <p className="sticky bottom-0 mt-8 flex min-h-16 items-center justify-between gap-4 border-t border-line-strong bg-page lg:hidden">
-          <a href="#bill" className="link">
-            See the bill
-          </a>
-          <span className="font-mono text-xl font-medium">{dollars(total)}</span>
-        </p>
-      </form>
+          {/* On small screens the bill is below the form, so keep its total in view. */}
+          <p className="sticky bottom-0 mt-8 flex min-h-16 items-center justify-between gap-4 border-t border-line-strong bg-page lg:hidden">
+            <a href="#bill" className="link">
+              See the bill
+            </a>
+            <span className="font-mono text-xl font-medium">{dollars(total)}</span>
+          </p>
+        </form>
+      </div>
 
       <div className="lg:sticky lg:top-8 lg:self-start">
         <Bill rows={rows} total={total} />
@@ -116,7 +118,8 @@ function LineFields({ draft, number, onChange, onRemove }: LineFieldsProps) {
   const field = (name: DraftField) => ({
     value: draft[name],
     error: errors?.[name],
-    onChange: (value: string) => onChange({ ...draft, [name]: value }),
+    guessed: draft.guessed?.includes(name),
+    onChange: (value: string) => onChange(editDraft(draft, name, value)),
   });
 
   return (

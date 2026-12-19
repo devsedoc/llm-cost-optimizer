@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blankDraft, parseDraft, readSavedDrafts, type Draft } from "@/lib/workload";
+import { blankDraft, editDraft, parseDraft, readSavedDrafts, type Draft } from "@/lib/workload";
 
 const filled: Draft = {
   ...blankDraft("a"),
@@ -33,6 +33,14 @@ describe("parseDraft", () => {
     ["modelId", "gpt-99"],
   ])("rejects %s = %s", (field, value) => {
     expect(parseDraft({ ...filled, [field]: value }).errors).toHaveProperty(field);
+  });
+});
+
+describe("editDraft", () => {
+  it("removes the guess mark from the edited field only", () => {
+    const draft: Draft = { ...filled, guessed: ["inputTokens", "outputTokens"] };
+    const edited = editDraft(draft, "inputTokens", "500");
+    expect(edited).toMatchObject({ inputTokens: "500", guessed: ["outputTokens"] });
   });
 });
 

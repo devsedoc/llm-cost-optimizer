@@ -2,6 +2,9 @@ import { z } from "zod";
 import { MODELS } from "./pricing/models.ts";
 import type { WorkloadLine } from "./engine.ts";
 
+/** Longest plain-English description we read. Limits what one request can cost. */
+export const MAX_DESCRIPTION_LENGTH = 2000;
+
 export const TASK_LABELS = {
   chat: "Chat",
   classification: "Classification or extraction",
@@ -42,8 +45,7 @@ export const workloadLineSchema = z.object({
 }) satisfies z.ZodType<WorkloadLine>;
 
 /** What the form holds while someone is typing: numbers stay as text so a field can be empty. */
-export const draftSchema = z.object({
-  id: z.string(),
+const draftFields = z.object({
   modelId: z.string(),
   requestsPerMonth: z.string(),
   inputTokens: z.string(),
@@ -53,8 +55,14 @@ export const draftSchema = z.object({
   repeatedPrefixPercent: z.string(),
   delayablePercent: z.string(),
 });
+export type DraftField = keyof z.infer<typeof draftFields>;
+
+export const draftSchema = draftFields.extend({
+  id: z.string(),
+  /** Fields the AI filled in without finding a value in the description. */
+  guessed: z.array(draftFields.keyof()).optional(),
+});
 export type Draft = z.infer<typeof draftSchema>;
-export type DraftField = Exclude<keyof Draft, "id">;
 
 export function blankDraft(id: string): Draft {
   return {
@@ -68,6 +76,15 @@ export function blankDraft(id: string): Draft {
     repeatedPrefixPercent: "0",
     delayablePercent: "0",
   };
+}
+
+export function isBlank(draft: Draft): boolean {
+  return !draft.requestsPerMonth && !draft.inputTokens && !draft.outputTokens;
+}
+
+/** Changes one field. A value someone typed is no longer a guess. */
+export function editDraft(draft: Draft, field: DraftField, value: string): Draft {
+  return { ...draft, [field]: value, guessed: draft.guessed?.filter((name) => name !== field) };
 }
 
 /** Accepts "40,000" and "40 000" as well as "40000". Empty text is not zero. */

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { MODELS } from "@/lib/pricing/models";
 import { PRICES_CHECKED_ON, PROVIDERS } from "@/lib/pricing/providers";
+import { renderPrompts } from "@/lib/intake";
 import { renderPricingSources } from "@/lib/pricing/sources-doc";
 import { renderModelTiers } from "@/lib/tiers";
 
@@ -43,5 +44,6 @@ describe("pricing data", () => {
       renderPricingSources(PROVIDERS, MODELS, PRICES_CHECKED_ON),
     );
     expect(read("MODEL_TIERS.md")).toBe(renderModelTiers());
+    expect(read("PROMPTS.md")).toBe(renderPrompts());
   });
 });

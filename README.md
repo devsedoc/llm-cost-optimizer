@@ -10,10 +10,13 @@ Needs Node.js 24.
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
 Open http://localhost:3000.
+
+The plain-English box needs a Gemini API key, which is free from [Google AI Studio](https://aistudio.google.com/apikey). Put it in `.env.local`. Without one, the box is hidden and the form works as usual.
 
 ## Checks
 
@@ -23,4 +26,4 @@ npm run typecheck
 npm test
 ```
 
-After changing a price or a model score, run `npm run docs` to update PRICING_SOURCES.md and MODEL_TIERS.md.
+After changing a price or a model score, run `npm run docs` to update PRICING_SOURCES.md and MODEL_TIERS.md. Do the same after changing the prompt, which is copied to PROMPTS.md.

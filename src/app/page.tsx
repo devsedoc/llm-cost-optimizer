@@ -12,7 +12,8 @@ export default function Home() {
         For teams that pay for AI by the token. Add each way you use a model and watch the bill
         add up, at the real prices of {MODELS.length} models from {PROVIDERS.length} providers.
       </p>
-      <WorkloadForm />
+      {/* Without a key the box can't work, so the page shows only the form. */}
+      <WorkloadForm canDescribe={Boolean(process.env.GEMINI_API_KEY)} />
     </main>
   );
 }
