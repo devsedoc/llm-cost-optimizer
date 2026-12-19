@@ -145,6 +145,11 @@ function listPricePlan(model: Model): Plan {
   return { model, caching: false, batch: false, easyModel: null, committed: false };
 }
 
+/** What the line costs today, before any discount. */
+export function listPriceCost(line: WorkloadLine): number {
+  return monthlyCost(line, listPricePlan(findModel(line.modelId)));
+}
+
 /** Switches on each change only if it makes the line cheaper. */
 function improve(line: WorkloadLine, plan: Plan, changes: Partial<Plan>[]): Plan {
   let best = plan;

@@ -1,18 +1,18 @@
+import { WorkloadForm } from "@/components/workload-form";
 import { MODELS } from "@/lib/pricing/models";
 import { PRICES_CHECKED_ON, PROVIDERS } from "@/lib/pricing/providers";
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-6 py-16">
-      <h1 className="text-3xl font-semibold">LLM Cost Optimizer</h1>
-      <p className="mt-4 text-lg">
-        Find out what your AI workload costs and how to pay less for it. The
-        calculator is being built.
+    <main className="mx-auto w-full max-w-3xl px-5 pt-12 sm:pt-16">
+      <h1 className="max-w-xl text-3xl font-semibold text-balance sm:text-4xl">
+        See what your AI features cost each month
+      </h1>
+      <p className="mt-4 mb-12 max-w-xl text-lg text-muted">
+        Add each way you use an AI model. Prices cover {MODELS.length} models from{" "}
+        {PROVIDERS.length} providers, checked on {PRICES_CHECKED_ON}.
       </p>
-      <p className="mt-4">
-        It will compare {MODELS.length} models from {PROVIDERS.length}{" "}
-        providers. Prices were last checked on {PRICES_CHECKED_ON}.
-      </p>
+      <WorkloadForm />
     </main>
   );
 }
