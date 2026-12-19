@@ -99,11 +99,15 @@ export function cacheHitRate(requestsPerMonth: number, lifetimeMinutes: number):
   return 1 - Math.exp((-requestsPerMonth * lifetimeMinutes) / MINUTES_PER_MONTH);
 }
 
+/** Some models charge more per token once a prompt passes a size limit. */
+function ratesFor(model: Model, line: WorkloadLine): Pick<Model, "price" | "batch"> {
+  const { longContext } = model;
+  return longContext && line.inputTokens > longContext.aboveInputTokens ? longContext : model;
+}
+
 /** Monthly cost of sending `requests` to one model, either in real time or in batch. */
 function costOf(model: Model, line: WorkloadLine, requests: number, plan: Plan, inBatch: boolean) {
-  const { longContext } = model;
-  const rates =
-    longContext && line.inputTokens > longContext.aboveInputTokens ? longContext : model;
+  const rates = ratesFor(model, line);
   const price = (inBatch && rates.batch) || rates.price;
 
   const rule = cacheRule(model);
@@ -145,9 +149,17 @@ function listPricePlan(model: Model): Plan {
   return { model, caching: false, batch: false, easyModel: null, committed: false };
 }
 
-/** What the line costs today, before any discount. */
-export function listPriceCost(line: WorkloadLine): number {
-  return monthlyCost(line, listPricePlan(findModel(line.modelId)));
+/** What the line costs today, before any discount, split the way a bill shows it. */
+export function listPriceItems(line: WorkloadLine) {
+  const { price } = ratesFor(findModel(line.modelId), line);
+  const item = (label: string, tokensPerRequest: number, pricePerMillion: number) => {
+    const millionTokens = (line.requestsPerMonth * tokensPerRequest) / 1_000_000;
+    return { label, millionTokens, pricePerMillion, cost: millionTokens * pricePerMillion };
+  };
+  return [
+    item("Input", line.inputTokens, price.input),
+    item("Output", line.outputTokens, price.output),
+  ];
 }
 
 /** Switches on each change only if it makes the line cheaper. */

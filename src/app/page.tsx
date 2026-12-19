@@ -1,16 +1,16 @@
 import { WorkloadForm } from "@/components/workload-form";
 import { MODELS } from "@/lib/pricing/models";
-import { PRICES_CHECKED_ON, PROVIDERS } from "@/lib/pricing/providers";
+import { PROVIDERS } from "@/lib/pricing/providers";
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-5 pt-12 sm:pt-16">
-      <h1 className="max-w-xl text-3xl font-semibold text-balance sm:text-4xl">
+    <main className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+      <h1 className="max-w-2xl text-4xl leading-tight font-medium tracking-tight text-balance sm:text-5xl">
         See what your AI features cost each month
       </h1>
-      <p className="mt-4 mb-12 max-w-xl text-lg text-muted">
-        Add each way you use an AI model. Prices cover {MODELS.length} models from{" "}
-        {PROVIDERS.length} providers, checked on {PRICES_CHECKED_ON}.
+      <p className="mt-4 mb-12 max-w-xl text-lg text-pretty text-muted sm:mb-16">
+        For teams that pay for AI by the token. Add each way you use a model and watch the bill
+        add up, at the real prices of {MODELS.length} models from {PROVIDERS.length} providers.
       </p>
       <WorkloadForm />
     </main>

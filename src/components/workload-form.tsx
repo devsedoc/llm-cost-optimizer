@@ -1,6 +1,7 @@
 "use client";
 
-import { listPriceCost } from "@/lib/engine";
+import { listPriceItems } from "@/lib/engine";
+import { dollars } from "@/lib/format";
 import { MODELS } from "@/lib/pricing/models";
 import { PROVIDERS } from "@/lib/pricing/providers";
 import {
@@ -11,6 +12,7 @@ import {
   type Draft,
   type DraftField,
 } from "@/lib/workload";
+import { Bill } from "./bill";
 import { NumberField, SelectField } from "./fields";
 import { useDrafts } from "./use-drafts";
 
@@ -18,15 +20,15 @@ const EXAMPLE: Draft[] = [
   {
     ...blankDraft("example-chat"),
     modelId: "gpt-4o",
-    requestsPerMonth: "40000",
-    inputTokens: "3000",
+    requestsPerMonth: "40,000",
+    inputTokens: "3,000",
     outputTokens: "300",
     repeatedPrefixPercent: "70",
   },
   {
     ...blankDraft("example-tags"),
     modelId: "gpt-4o",
-    requestsPerMonth: "200000",
+    requestsPerMonth: "200,000",
     inputTokens: "600",
     outputTokens: "30",
     task: "classification",
@@ -40,86 +42,76 @@ function isBlank(draft: Draft): boolean {
   return !draft.requestsPerMonth && !draft.inputTokens && !draft.outputTokens;
 }
 
-function dollars(amount: number): string {
-  return amount.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: amount < 100 ? 2 : 0,
-  });
-}
-
 export function WorkloadForm() {
   const [drafts, setDrafts] = useDrafts();
-  const costs = drafts.map((draft) => {
-    const { line } = parseDraft(draft);
-    return line && listPriceCost(line);
-  });
-  const total = costs.reduce<number>((sum, cost) => sum + (cost ?? 0), 0);
-  const unfinished = costs.filter((cost) => cost === null).length;
+  const rows = drafts.map((draft) => ({ id: draft.id, line: parseDraft(draft).line }));
+  const total = rows
+    .flatMap(({ line }) => (line ? listPriceItems(line) : []))
+    .reduce((sum, item) => sum + item.cost, 0);
 
   return (
-    <form onSubmit={(event) => event.preventDefault()}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 className="text-xl font-semibold">Your workload</h2>
-        {/* Hidden once someone has typed, so it can't wipe their work. */}
-        {drafts.every(isBlank) && (
-          <button type="button" className="link min-h-11" onClick={() => setDrafts(EXAMPLE)}>
-            Fill in an example
-          </button>
-        )}
-      </div>
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
+      <form onSubmit={(event) => event.preventDefault()}>
+        <div className="flex min-h-11 items-center justify-between gap-6">
+          <h2 className="text-xl font-medium">Your workload</h2>
+          {/* Hidden once someone has typed, so it can't wipe their work. */}
+          {drafts.every(isBlank) && (
+            <button type="button" className="link min-h-11" onClick={() => setDrafts(EXAMPLE)}>
+              Fill in an example
+            </button>
+          )}
+        </div>
 
-      <ol>
-        {drafts.map((draft, index) => (
-          <li key={draft.id} className="border-t border-line py-8">
-            <LineFields
-              draft={draft}
-              number={index + 1}
-              cost={costs[index]}
-              onChange={(changed) =>
-                setDrafts(drafts.map((d) => (d.id === changed.id ? changed : d)))
-              }
-              onRemove={() => {
-                const rest = drafts.filter((d) => d.id !== draft.id);
-                setDrafts(rest.length > 0 ? rest : [blankDraft(crypto.randomUUID())]);
-              }}
-            />
-          </li>
-        ))}
-      </ol>
+        <ol className="mt-4">
+          {drafts.map((draft, index) => (
+            <li key={draft.id} className="border-t border-line pt-6 pb-10">
+              <LineFields
+                draft={draft}
+                number={index + 1}
+                onChange={(changed) =>
+                  setDrafts(drafts.map((d) => (d.id === changed.id ? changed : d)))
+                }
+                onRemove={() => {
+                  const rest = drafts.filter((d) => d.id !== draft.id);
+                  setDrafts(rest.length > 0 ? rest : [blankDraft(crypto.randomUUID())]);
+                }}
+              />
+            </li>
+          ))}
+        </ol>
 
-      <button
-        type="button"
-        className="h-11 rounded-md border border-line-strong px-4 font-medium hover:bg-wash"
-        onClick={() => setDrafts([...drafts, blankDraft(crypto.randomUUID())])}
-      >
-        Add another use of AI
-      </button>
+        <button
+          type="button"
+          className="h-11 rounded-lg border border-line-strong px-4 font-medium transition-colors hover:bg-raised"
+          onClick={() => setDrafts([...drafts, blankDraft(crypto.randomUUID())])}
+        >
+          Add another use of AI
+        </button>
 
-      <div className="sticky bottom-0 mt-8 border-t-2 border-ink bg-paper py-4">
-        <p className="flex items-baseline justify-between gap-4">
-          <span className="font-medium">You pay about</span>
-          <output className="text-2xl font-semibold tabular-nums">{dollars(total)} a month</output>
+        {/* On small screens the bill is below the form, so keep its total in view. */}
+        <p className="sticky bottom-0 mt-8 flex min-h-16 items-center justify-between gap-4 border-t border-line-strong bg-page lg:hidden">
+          <a href="#bill" className="link">
+            See the bill
+          </a>
+          <span className="font-mono text-xl font-medium">{dollars(total)}</span>
         </p>
-        <p className="mt-1 text-sm text-muted">
-          {unfinished > 0
-            ? `${unfinished} of ${drafts.length} not counted yet. Check for empty or incorrect fields.`
-            : "At list price, with no caching or batch discount."}
-        </p>
+      </form>
+
+      <div className="lg:sticky lg:top-8 lg:self-start">
+        <Bill rows={rows} total={total} />
       </div>
-    </form>
+    </div>
   );
 }
 
 interface LineFieldsProps {
   draft: Draft;
   number: number;
-  cost: number | null;
   onChange: (draft: Draft) => void;
   onRemove: () => void;
 }
 
-function LineFields({ draft, number, cost, onChange, onRemove }: LineFieldsProps) {
+function LineFields({ draft, number, onChange, onRemove }: LineFieldsProps) {
   const { errors } = parseDraft(draft);
   const field = (name: DraftField) => ({
     value: draft[name],
@@ -131,18 +123,13 @@ function LineFields({ draft, number, cost, onChange, onRemove }: LineFieldsProps
     <fieldset>
       <legend className="sr-only">Use {number}</legend>
       <div className="flex min-h-11 items-center justify-between gap-4">
-        <p className="font-semibold">
-          Use {number}
-          {cost !== null && (
-            <span className="ml-3 font-normal text-muted tabular-nums">{dollars(cost)} a month</span>
-          )}
-        </p>
+        <p className="font-medium">Use {number}</p>
         <button type="button" className="link min-h-11" onClick={onRemove}>
           Remove<span className="sr-only"> use {number}</span>
         </button>
       </div>
 
-      <div className="mt-3 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+      <div className="mt-4 grid gap-6 sm:grid-cols-2">
         <SelectField label="Model you use now" {...field("modelId")}>
           {PROVIDERS.map((provider) => (
             <optgroup key={provider.id} label={provider.name}>
@@ -176,18 +163,18 @@ function LineFields({ draft, number, cost, onChange, onRemove }: LineFieldsProps
         />
         <NumberField
           label="Output tokens per request"
-          hint="What the model writes back, including any reasoning."
+          hint="What the model writes back, including any reasoning"
           {...field("outputTokens")}
         />
         <NumberField
           label="Input that repeats every time"
-          hint="Such as the same long instructions on every request."
+          hint="Such as the same long instructions on every request"
           unit="%"
           {...field("repeatedPrefixPercent")}
         />
         <NumberField
           label="Requests that can wait a day"
-          hint="Such as a nightly job."
+          hint="Such as a nightly job"
           unit="%"
           {...field("delayablePercent")}
         />

@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 
 const CONTROL =
-  "mt-1.5 block h-11 w-full rounded-md border border-line-strong bg-paper px-3 text-base aria-invalid:border-danger";
+  "mt-2 block h-11 w-full rounded-lg border border-line-strong bg-field px-3 text-base aria-invalid:border-danger";
 
 interface NumberFieldProps {
   label: string;
@@ -42,7 +42,7 @@ export function NumberField({ label, hint, unit, value, error, onChange }: Numbe
         )}
       </div>
       {(shownError || hint) && (
-        <p id={`${id}-note`} className={`mt-1.5 text-sm ${shownError ? "text-danger" : "text-muted"}`}>
+        <p id={`${id}-note`} className={`mt-2 text-sm ${shownError ? "text-danger" : "text-muted"}`}>
           {shownError ?? hint}
         </p>
       )}
@@ -64,14 +64,23 @@ export function SelectField({ label, value, onChange, children }: SelectFieldPro
       <label htmlFor={id} className="font-medium">
         {label}
       </label>
-      <select
-        id={id}
-        className={CONTROL}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-      >
-        {children}
-      </select>
+      <div className="relative">
+        <select
+          id={id}
+          className={`${CONTROL} appearance-none pr-10`}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+        >
+          {children}
+        </select>
+        <svg
+          aria-hidden
+          viewBox="0 0 16 16"
+          className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 fill-none stroke-muted stroke-[1.5]"
+        >
+          <path d="m4 6 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </div>
     </div>
   );
 }

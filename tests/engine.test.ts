@@ -3,6 +3,7 @@ import {
   buildReport,
   cacheHitRate,
   LEVERS,
+  listPriceItems,
   optimiseLine,
   type WorkloadLine,
 } from "@/lib/engine";
@@ -38,6 +39,16 @@ describe("current cost", () => {
     const long = line({ requestsPerMonth: 1_000, inputTokens: 300_000, outputTokens: 1_000 });
     // 300M x $4 + 1M x $15
     expect(optimiseLine(long).currentCost).toBeCloseTo(1215);
+  });
+
+  it("matches the items shown on the bill for every model", () => {
+    for (const { id } of MODELS) {
+      for (const inputTokens of [1_000, 300_000]) {
+        const workload = line({ modelId: id, inputTokens });
+        const billed = listPriceItems(workload).reduce((sum, item) => sum + item.cost, 0);
+        expect(billed, id).toBeCloseTo(optimiseLine(workload).currentCost, 4);
+      }
+    }
   });
 
   it("is zero when there are no requests", () => {

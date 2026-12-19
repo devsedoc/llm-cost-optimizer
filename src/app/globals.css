@@ -2,36 +2,48 @@
 
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#ffffff, #15181a);
-  --wash: light-dark(#f1f4f3, #20262a);
-  --ink: light-dark(#16201d, #e9eeec);
-  --muted: light-dark(#56635f, #a3b0ac);
-  --line: light-dark(#d9e0de, #333c40);
-  --line-strong: light-dark(#83908c, #75837f);
+  --page: light-dark(#f2f4f3, #141615);
+  --field: light-dark(#ffffff, #1b1e1d);
+  --raised: light-dark(#e6eae8, #242827);
+  --ink: light-dark(#171b1a, #eceeed);
+  --muted: light-dark(#59615e, #a0a8a5);
+  --line: light-dark(#d5dad8, #2d3231);
+  --line-strong: light-dark(#858e8a, #727b78);
   --accent: light-dark(#0b6b50, #5fcfa9);
   --danger: light-dark(#b3261e, #ff9a91);
+
+  /* The bill is printed on paper, so it looks the same in light and dark. */
+  --bill-paper: #fffefa;
+  --bill-ink: #1b1f1d;
+  --bill-muted: #5f6562;
+  --bill-line: #dcddd6;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-wash: var(--wash);
+  --color-page: var(--page);
+  --color-field: var(--field);
+  --color-raised: var(--raised);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-danger: var(--danger);
+  --color-bill-ink: var(--bill-ink);
+  --color-bill-muted: var(--bill-muted);
+  --color-bill-line: var(--bill-line);
   --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 @layer base {
-  /* Keeps a focused field clear of the total bar at the bottom. */
+  /* Keeps a focused field clear of the total bar on small screens. */
   html {
-    scroll-padding-bottom: 8rem;
+    scroll-padding-bottom: 6rem;
   }
 
   body {
-    background: var(--paper);
+    background: var(--page);
     color: var(--ink);
   }
 
@@ -46,6 +58,20 @@
     color: var(--accent);
     font-weight: 500;
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 4px;
+  }
+
+  /* The torn bottom edge: a solid sheet above a row of small teeth. */
+  .bill {
+    background: var(--bill-paper);
+    color: var(--bill-ink);
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 8px
+        repeat-x;
+  }
+
+  .bill-shadow {
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.12));
   }
 }
