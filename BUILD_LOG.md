@@ -16,10 +16,10 @@
 
 **Hours worked:** To be added
 
-**Shipped today:** Ran the plain-English box on the real Gemini model with 11 test descriptions and fixed how it marks guesses. Built the results page: yearly saving, a chart of which change saves how much, the steps for each use of AI with a reason, and the three best models for it. A small bill gets an honest "you're already spending well", and a large one points to Meterline. 69 tests pass.
+**Shipped today:** Ran the plain-English box on the real Gemini model with 11 test descriptions and fixed how it marks guesses. Built the results page: yearly saving, a chart of which change saves how much, the steps for each use of AI with a reason, and the three best models for it. A small bill gets an honest "you're already spending well", and a large one points to Meterline. Added share links: reports are saved in a Postgres database on Neon, and each gets a public page and a preview image with the yearly saving. 77 tests pass.
 
 **Learned:** Telling a model what to do isn't the same as making sure of it. The prompt asked for an empty quote when it swapped in another model, but it still quoted "Llama" after choosing GPT-OSS. Checking the quote in code fixed that, and it works every time.
 
 **Stuck on:** Gemini's free plan returned error 429 when the test script sent 11 descriptions at once. It now sends them one at a time. The same limit could affect visitors, so the form has to work without the AI.
 
-**Tomorrow:** Set up the database, save reports and give each one a public link.
+**Tomorrow:** Collect emails after the results, send the report by email, and limit how often each visitor can use the AI.
