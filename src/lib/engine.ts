@@ -55,6 +55,8 @@ export interface Report {
   optimisedMonthly: number;
   monthlySavings: number;
   annualSavings: number;
+  /** What every change except a new model would save. */
+  savingsWithoutSwitching: number;
   savingsByLever: Record<Lever, number>;
   verdict: "already-efficient" | "worth-doing" | "talk-to-meterline";
 }
@@ -286,9 +288,12 @@ export function buildReport(lines: WorkloadLine[]): Report {
   const savingsByLever = { model: 0, caching: 0, batch: 0, routing: 0, committed: 0 };
   let currentMonthly = 0;
   let optimisedMonthly = 0;
+  let savingsWithoutSwitching = 0;
   for (const result of results) {
     currentMonthly += result.currentCost;
     optimisedMonthly += result.optimisedCost;
+    savingsWithoutSwitching +=
+      result.currentCost - bestCost(result.line, findModel(result.line.modelId));
     for (const { lever, monthlySavings } of result.levers) {
       savingsByLever[lever] += monthlySavings;
     }
@@ -305,6 +310,7 @@ export function buildReport(lines: WorkloadLine[]): Report {
     optimisedMonthly,
     monthlySavings,
     annualSavings: monthlySavings * 12,
+    savingsWithoutSwitching,
     savingsByLever,
     verdict,
   };

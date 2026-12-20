@@ -73,6 +73,7 @@ export function ReportView({ lines, shared = false, children }: ReportViewProps)
 
 function Headline({ report, shared }: { report: Report; shared: boolean }) {
   const { currentMonthly, optimisedMonthly, monthlySavings, annualSavings, verdict } = report;
+  const switching = report.savingsByLever.model;
   if (verdict === "already-efficient") {
     return (
       <>
@@ -98,6 +99,13 @@ function Headline({ report, shared }: { report: Report; shared: boolean }) {
         That takes the bill from {dollars(currentMonthly)} to {dollars(optimisedMonthly)} a month,{" "}
         {dollars(monthlySavings)} less.
       </p>
+      {switching > 0 && (
+        <p className="mt-4 max-w-xl text-pretty">
+          {dollars(switching)} of that comes from changing models, so test that first. Without
+          changing models, the other steps would save {dollars(report.savingsWithoutSwitching)} a
+          month.
+        </p>
+      )}
     </>
   );
 }

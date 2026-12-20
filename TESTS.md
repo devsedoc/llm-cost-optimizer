@@ -1,6 +1,6 @@
 # Tests
 
-94 automated tests in 7 files. They need no API key, database or internet, because Gemini, Postgres and the mail server are replaced with fakes.
+96 automated tests in 7 files. They need no API key, database or internet, because Gemini, Postgres and the mail server are replaced with fakes.
 
 ## How to run them
 
@@ -13,7 +13,7 @@ npx vitest run -t "double-counting"  # tests with these words in the name
 
 GitHub runs all of them, with lint and type checks, on every push to `main`.
 
-## Cost engine: `tests/engine.test.ts` (20)
+## Cost engine: `tests/engine.test.ts` (22)
 
 | Test | What it covers |
 | --- | --- |
@@ -36,6 +36,8 @@ GitHub runs all of them, with lint and type checks, on every push to `main`.
 | matches a total worked out by hand with caching, batch and commitment stacked | Three savings together |
 | makes the lever savings add up to exactly the total, for every model | Nothing lost or counted twice |
 | saves less together than the same levers would separately | No double-counting |
+| counts only the changes that don't need a new model | The saving for someone who keeps their model, checked by hand |
+| never beats the full saving, and equals it when no model changes | The two savings on the page never disagree |
 | points large savings to Meterline and says so when there is little to save | The over $1,000 and under $50 messages |
 
 ## Checking the AI's output: `tests/intake.test.ts` (32)

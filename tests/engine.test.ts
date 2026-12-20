@@ -206,6 +206,37 @@ describe("no double-counting", () => {
   });
 });
 
+describe("keeping the current model", () => {
+  it("counts only the changes that don't need a new model", () => {
+    const report = buildReport([line({ modelId: "gpt-4o", quality: "cheapest" })]);
+    // 1,000M in x $2.50 and 100M out x $10 is $3,500. Only the 20% commitment applies.
+    expect(report.savingsByLever.model).toBeGreaterThan(0);
+    expect(report.savingsWithoutSwitching).toBeCloseTo(700, 6);
+  });
+
+  it("never beats the full saving, and equals it when no model changes", () => {
+    for (const model of MODELS) {
+      for (const quality of ["frontier", "good-enough", "cheapest"] as const) {
+        const report = buildReport([
+          line({
+            modelId: model.id,
+            quality,
+            inputTokens: 8_000,
+            repeatedPrefixPercent: 70,
+            delayablePercent: 50,
+          }),
+        ]);
+        const name = `${model.id} ${quality}`;
+        const { savingsByLever, savingsWithoutSwitching, monthlySavings } = report;
+        expect(savingsWithoutSwitching, name).toBeLessThanOrEqual(monthlySavings + 1e-6);
+        if (savingsByLever.model === 0 && savingsByLever.routing === 0) {
+          expect(savingsWithoutSwitching, name).toBeCloseTo(monthlySavings, 6);
+        }
+      }
+    }
+  });
+});
+
 describe("verdict", () => {
   it("points large savings to Meterline and says so when there is little to save", () => {
     expect(buildReport([line({ modelId: "claude-fable-5-2" })]).verdict).toBe("talk-to-meterline");
