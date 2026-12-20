@@ -16,10 +16,10 @@
 
 **Hours worked:** To be added
 
-**Shipped today:** Ran the plain-English box on the real Gemini model with 11 test descriptions and fixed how it marks guesses. Built the results page: yearly saving, a chart of which change saves how much, the steps for each use of AI with a reason, and the three best models for it. A small bill gets an honest "you're already spending well", and a large one points to Meterline. Added share links: reports are saved in a Postgres database on Neon, and each gets a public page and a preview image with the yearly saving. 77 tests pass.
+**Shipped today:** Ran the plain-English box on the real Gemini model with 11 test descriptions and fixed how it marks guesses. Built the results page: yearly saving, a chart of which change saves how much, the steps for each use of AI with a reason, and the three best models for it. A small bill gets an honest "you're already spending well", and a large one points to Meterline. Added share links: reports are saved in a Postgres database on Neon, and each gets a public page and a preview image with the yearly saving. Added a form that emails the report, or signs up a visitor with a small bill for price alerts. Each visitor now has an hourly limit, and the AI stops for the day before it could cost $5. The email has only been sent to a fake mail server so far, and price alerts are saved but nothing sends them yet. 94 tests pass.
 
 **Learned:** Telling a model what to do isn't the same as making sure of it. The prompt asked for an empty quote when it swapped in another model, but it still quoted "Llama" after choosing GPT-OSS. Checking the quote in code fixed that, and it works every time.
 
-**Stuck on:** Gemini's free plan returned error 429 when the test script sent 11 descriptions at once. It now sends them one at a time. The same limit could affect visitors, so the form has to work without the AI.
+**Stuck on:** Gemini's free plan returned error 429 when the test script sent 11 descriptions at once. It now sends them one at a time. The same limit could affect visitors, so the form has to work without the AI. Resend was my plan for email, but without a domain of your own it only delivers to your own address. I used plain SMTP instead, which works with Gmail.
 
-**Tomorrow:** Collect emails after the results, send the report by email, and limit how often each visitor can use the AI.
+**Tomorrow:** Send a real email, put the site online and check its Lighthouse scores.
