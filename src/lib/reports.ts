@@ -1,14 +1,8 @@
 import { randomBytes } from "node:crypto";
-import { neon } from "@neondatabase/serverless";
 import { cache } from "react";
+import { database } from "./database";
 import type { WorkloadLine } from "./engine";
 import { workloadSchema } from "./workload";
-
-function database() {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL is not set");
-  return neon(url);
-}
 
 /** Saves a workload and returns the id for its link. Ids are random, so they can't be guessed. */
 export async function saveReport(lines: WorkloadLine[]): Promise<string> {

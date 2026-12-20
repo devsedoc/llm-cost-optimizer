@@ -3,7 +3,7 @@ import { z } from "zod";
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const TIMEOUT_MS = 10_000;
 /** Also caps what one call can cost. Thinking tokens count towards it. */
-const MAX_OUTPUT_TOKENS = 3000;
+export const MAX_OUTPUT_TOKENS = 3000;
 
 const interactionSchema = z.object({
   status: z.literal("completed"),

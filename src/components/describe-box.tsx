@@ -6,7 +6,7 @@ const replySchema = z.object({ drafts: z.array(draftSchema.omit({ id: true })) }
 const CLIENT_TIMEOUT_MS = 15_000;
 
 type Status =
-  | { kind: "idle" | "reading" | "failed" | "nothing-found" }
+  | { kind: "idle" | "reading" | "failed" | "too-many" | "nothing-found" }
   | { kind: "done"; count: number; before: Draft[] };
 
 interface DescribeBoxProps {
@@ -29,6 +29,7 @@ export function DescribeBox({ drafts, setDrafts }: DescribeBoxProps) {
         body: JSON.stringify({ description: text }),
         signal: AbortSignal.timeout(CLIENT_TIMEOUT_MS),
       });
+      if (response.status === 429) return setStatus({ kind: "too-many" });
       if (!response.ok) throw new Error(`Intake returned ${response.status}`);
       const found = replySchema.parse(await response.json()).drafts;
       if (found.length === 0) {
@@ -101,6 +102,8 @@ function StatusMessage({ status, guesses, onUndo }: StatusMessageProps) {
       return null;
     case "failed":
       return <p>Couldn&apos;t read that right now. Try again, or fill in the form below yourself.</p>;
+    case "too-many":
+      return <p>You&apos;ve used this a lot in the past hour. Fill in the form below yourself for now.</p>;
     case "nothing-found":
       return (
         <p>

@@ -6,7 +6,7 @@ const replySchema = z.object({ id: z.string() });
 
 /** Saves the report and shows its public link. Give it a new `key` when the workload changes. */
 export function ShareLink({ lines }: { lines: WorkloadLine[] }) {
-  const [status, setStatus] = useState<"idle" | "saving" | "failed">("idle");
+  const [status, setStatus] = useState<"idle" | "saving" | "failed" | "too-many">("idle");
   const [link, setLink] = useState<string | null>(null);
   const [copied, setCopied] = useState<"yes" | "blocked" | null>(null);
 
@@ -20,6 +20,7 @@ export function ShareLink({ lines }: { lines: WorkloadLine[] }) {
         body: JSON.stringify({ lines }),
         signal: AbortSignal.timeout(15_000),
       });
+      if (response.status === 429) return setStatus("too-many");
       if (!response.ok) throw new Error(`Saving returned ${response.status}`);
       const { id } = replySchema.parse(await response.json());
       setLink(`${location.origin}/r/${id}`);
@@ -79,6 +80,7 @@ export function ShareLink({ lines }: { lines: WorkloadLine[] }) {
       )}
       <p role="status" className="mt-3 empty:hidden">
         {status === "failed" && "Couldn't save the report. Try again in a moment."}
+        {status === "too-many" && "You've made a lot of links. Try again in an hour."}
         {copied === "yes" && "Copied."}
         {copied === "blocked" && "Your browser blocked copying. The link is selected, so you can copy it yourself."}
       </p>

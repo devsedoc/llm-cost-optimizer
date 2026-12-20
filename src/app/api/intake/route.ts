@@ -6,6 +6,7 @@ import {
   readIntakeReply,
   replyJsonSchema,
 } from "@/lib/intake";
+import { aiBudgetLeft, visitorMay } from "@/lib/limits";
 import { MAX_DESCRIPTION_LENGTH } from "@/lib/workload";
 
 export const maxDuration = 15;
@@ -14,16 +15,23 @@ const bodySchema = z.object({
   description: z.string().trim().min(1).max(MAX_DESCRIPTION_LENGTH),
 });
 
-// TODO before launch: per-visitor rate limit and daily spend cap. Both need the database.
 export async function POST(request: Request) {
   const body = bodySchema.safeParse(await request.json().catch(() => null));
   if (!body.success) return Response.json({ error: "bad-request" }, { status: 400 });
 
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return Response.json({ error: "unavailable" }, { status: 503 });
+  // Without a database the spending cap can't be kept, so the AI stays off.
+  if (!apiKey || !process.env.DATABASE_URL) return Response.json({ error: "unavailable" }, { status: 503 });
 
   const { description } = body.data;
   try {
+    if (!(await visitorMay("intake", request))) {
+      return Response.json({ error: "too-many" }, { status: 429 });
+    }
+    if (!(await aiBudgetLeft())) {
+      console.error("Intake: the daily AI budget is used up");
+      return Response.json({ error: "unavailable" }, { status: 503 });
+    }
     const reply = await askGeminiForJson({
       apiKey,
       model: INTAKE_MODEL,

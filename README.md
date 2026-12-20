@@ -16,9 +16,13 @@ npm run dev
 
 Open http://localhost:3000.
 
-The plain-English box needs a Gemini API key, which is free from [Google AI Studio](https://aistudio.google.com/apikey). Put it in `.env.local`. Without one, the box is hidden and the form works as usual.
+Everything below is optional. Without it, the matching part of the page is hidden and the form still works.
 
-Share links need a Postgres database. Create a free one at [Neon](https://neon.tech), put its connection string in `.env.local` as `DATABASE_URL`, then run `npm run db:setup`. Without one, the share button is hidden.
+**Database.** Share links, emails and usage limits need Postgres. Create a free database at [Neon](https://neon.tech), put its connection string in `.env.local` as `DATABASE_URL`, then run `npm run db:setup`.
+
+**Plain-English box.** It needs the database, because that is where the daily spending cap is kept, and a Gemini API key, which is free from [Google AI Studio](https://aistudio.google.com/apikey). Put it in `.env.local` as `GEMINI_API_KEY`.
+
+**Email.** It needs the database, and any mail service that supports SMTP. Set `SMTP_URL` and `EMAIL_FROM` in `.env.local`.
 
 ## Checks
 

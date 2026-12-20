@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import { SavedReport } from "@/components/saved-report";
+import { canSendEmail } from "@/lib/email";
+import { SITE_NAME } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Your savings | LLM Cost Optimizer" };
+export const metadata: Metadata = { title: `Your savings | ${SITE_NAME}` };
 
 export default function ReportPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-      {/* Without a database there is nowhere to save, so the page has no share button. */}
-      <SavedReport canShare={Boolean(process.env.DATABASE_URL)} />
+      {/* Each part is hidden when the service it needs isn't set up. */}
+      <SavedReport
+        canShare={Boolean(process.env.DATABASE_URL)}
+        canEmail={Boolean(process.env.DATABASE_URL) && canSendEmail()}
+      />
     </main>
   );
 }

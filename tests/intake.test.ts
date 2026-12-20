@@ -1,7 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/intake/route";
 import { readIntakeReply } from "@/lib/intake";
+import { aiBudgetLeft, visitorMay } from "@/lib/limits";
 import { MAX_DESCRIPTION_LENGTH, parseDraft } from "@/lib/workload";
+
+vi.mock("@/lib/limits", () => ({
+  aiBudgetLeft: vi.fn(async () => true),
+  visitorMay: vi.fn(async () => true),
+}));
 
 const DESCRIPTION =
   "Our support chatbot runs on GPT-4o and answers about 8,000 chats\n a day. Replies are short.";
@@ -101,6 +107,7 @@ describe("POST /api/intake", () => {
   function stubGemini(answer: () => Promise<Response>) {
     const gemini = vi.fn<typeof fetch>(answer);
     vi.stubEnv("GEMINI_API_KEY", "test-key");
+    vi.stubEnv("DATABASE_URL", "postgres://test");
     vi.stubGlobal("fetch", gemini);
     vi.spyOn(console, "error").mockImplementation(() => {});
     return gemini;
@@ -132,6 +139,23 @@ describe("POST /api/intake", () => {
   ])("reports a failure when %s", async (_, answer) => {
     stubGemini(answer);
     expect((await post(DESCRIPTION)).status).toBe(502);
+  });
+
+  it.each([
+    ["this visitor has used it too often", visitorMay, 429],
+    ["the daily budget is used up", aiBudgetLeft, 503],
+  ])("doesn't call Gemini when %s", async (_, check, status) => {
+    const gemini = stubGemini(interaction(reply()));
+    vi.mocked(check).mockResolvedValueOnce(false);
+    expect((await post(DESCRIPTION)).status).toBe(status);
+    expect(gemini).not.toHaveBeenCalled();
+  });
+
+  it("stays off when the limits can't be checked", async () => {
+    const gemini = stubGemini(interaction(reply()));
+    vi.mocked(visitorMay).mockRejectedValueOnce(new Error("database down"));
+    expect((await post(DESCRIPTION)).status).toBe(502);
+    expect(gemini).not.toHaveBeenCalled();
   });
 
   it("says it is unavailable without an API key", async () => {

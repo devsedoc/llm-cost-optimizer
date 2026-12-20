@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { buildReport } from "@/lib/engine";
 import { parseDraft } from "@/lib/workload";
+import { LeadForm } from "./lead-form";
 import { ReportView } from "./report-view";
 import { ShareLink } from "./share-link";
 import { useDrafts } from "./use-drafts";
@@ -10,7 +12,7 @@ import { useDrafts } from "./use-drafts";
 const noUpdates = () => () => {};
 
 /** The report for the workload saved in this browser. */
-export function SavedReport({ canShare }: { canShare: boolean }) {
+export function SavedReport({ canShare, canEmail }: { canShare: boolean; canEmail: boolean }) {
   const [drafts] = useDrafts();
   // The server can't see saved work, so it must not claim there is none.
   const inBrowser = useSyncExternalStore(noUpdates, () => true, () => false);
@@ -32,6 +34,9 @@ export function SavedReport({ canShare }: { canShare: boolean }) {
       </>
     );
   }
+  // Starts both forms afresh when the workload changes.
+  const workload = JSON.stringify(lines);
+  const efficient = buildReport(lines).verdict === "already-efficient";
   return (
     <>
       <Link href="/" className="link mb-8 inline-flex min-h-11 items-center">
@@ -44,7 +49,8 @@ export function SavedReport({ canShare }: { canShare: boolean }) {
         </p>
       )}
       <ReportView lines={lines}>
-        {canShare && <ShareLink key={JSON.stringify(lines)} lines={lines} />}
+        {canEmail && <LeadForm key={`lead ${workload}`} lines={lines} wants={efficient ? "price-alert" : "report"} />}
+        {canShare && <ShareLink key={`share ${workload}`} lines={lines} />}
       </ReportView>
     </>
   );

@@ -61,6 +61,18 @@
     text-underline-offset: 4px;
   }
 
+  .control {
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    margin-top: 0.5rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.5rem;
+    background: var(--field);
+    font-weight: 400;
+  }
+
   .button {
     height: 2.75rem;
     padding-inline: 1rem;

@@ -6,10 +6,11 @@ import { ReportView } from "@/components/report-view";
 import { buildReport } from "@/lib/engine";
 import { dollars, wholeDollars } from "@/lib/format";
 import { findReport } from "@/lib/reports";
+import { SITE_NAME } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/r/[id]">): Promise<Metadata> {
   const lines = await findReport((await params).id);
-  if (!lines) return { title: "Report not found | LLM Cost Optimizer" };
+  if (!lines) return { title: `Report not found | ${SITE_NAME}` };
 
   const { currentMonthly, optimisedMonthly, annualSavings, verdict } = buildReport(lines);
   const title =
