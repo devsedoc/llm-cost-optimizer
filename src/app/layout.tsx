@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: SITE_NAME,
-  description: "See what your LLM workload costs and how to cut the bill.",
+  description: "Find out what your AI bill should be. Enter what you use today and see which changes would lower it.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
