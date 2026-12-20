@@ -2,7 +2,7 @@
 
 ## Day 1 — 2026-12-19
 
-**Hours worked:** To be added
+**Hours worked:** 3
 
 **Shipped today:** Set up the Next.js and TypeScript project with linting, type checks, tests and a CI workflow. Collected prices for 25 models from six providers and generated PRICING_SOURCES.md from the same data the cost engine will use. Built the cost engine: model change, caching, batch, routing and committed discount, applied in that order, with each saving measured on what the one before it left. Rated 15 models from public benchmark scores in MODEL_TIERS.md. Built the workload form, which keeps its data across reloads and an itemised bill that adds up the current monthly cost while you type. Built the plain-English box that fills in the form through Gemini and marks guessed values. So far it has only been tested with fake replies, not the live model. 62 tests pass. Assumptions I made: DeepSeek and Groq publish only two suitable models each, so neither has a mid-tier entry. The brief suggests Llama on Groq, but Groq no longer publishes a Llama price, so I used GPT-OSS as the open-weight option. DeepSeek costs use the higher peak rate. Models with no current benchmark score are never recommended. The committed discount skips batch and cached tokens, because those are already discounted. For "must stay frontier", routing is shown as an optional extra and left out of the total.
 
