@@ -23,3 +23,15 @@
 **Stuck on:** Gemini's free plan returned error 429 when the test script sent 11 descriptions at once. It now sends them one at a time. The same limit could affect visitors, so the form has to work without the AI. All three people I asked talked about coding tools, so none of them clearly matches who this tool is for. I still need someone who pays by the token. They replied in writing, so I couldn't ask follow-up questions. Resend was my plan for email, but without a domain of your own it only delivers to your own address. I used plain SMTP instead, which works with Gmail.
 
 **Tomorrow:** Finish the README, with the five main decisions.
+
+## Day 3 — 2026-12-21
+
+**Hours worked:** to be added at the end of the day
+
+**Shipped today:** Started just after midnight. The report now says how much of the saving depends on changing models, and how much is possible without it. In the example, $749.40 of the $768.54 a month needs a new model, and keeping the current one would still save $327.00. Finished the README, with screenshots, setup steps, the five main decisions and what's missing. 96 tests pass.
+
+**Learned:** A number can be correct and still hard to believe. The example bill drops by 98%, because GPT-4o is an old model and its replacement costs far less. All three people I asked said they'd want proof or trust before using a tool like this. Showing the smaller saving that needs no new model is more useful than only showing the big one.
+
+**Stuck on:** Deciding what to do about the 98%. I checked that it follows from the list prices and the model ratings, so I left the maths alone and changed how the page explains it.
+
+**Tomorrow:** Check the whole project against the assignment's rules, and fix what's missing.
