@@ -36,7 +36,11 @@ The calculator runs in the browser. The server is only needed to read plain Engl
 1. **Input.** The visitor fills in the form, or describes their use of AI and Gemini fills it in. Either way it becomes the same form rows, and the visitor can edit them.
 2. **Check.** One Zod schema in `src/lib/workload.ts` decides what a valid row is. The form, the AI's reply, the API and saved reports all go through it.
 3. **Current bill.** Requests × tokens × list price, from `src/lib/pricing/`.
-4. **Savings.** `src/lib/engine.ts` applies five changes in a fixed order: cheaper model, caching, batch, routing, committed volume. Each saving is measured on what's left after the one before it, so nothing is counted twice and they add up to the total.
+4. **Savings.** `src/lib/engine.ts` applies five changes in a fixed order: cheaper model, caching, batch, routing, committed volume. Each saving is measured on what's left after the one before it, so nothing is counted twice and they add up to the total. The order follows what depends on what:
+   - **Model first.** Caching and batch prices belong to a model, so savings on a model you're about to leave aren't real.
+   - **Caching, then batch.** Both lower the token price on the chosen model.
+   - **Routing.** Moving easy requests only helps if the small model beats the price that's left.
+   - **Committed volume last.** It skips batch and cached tokens, which already have a discount.
 5. **Result.** A saved report stores the workload, not the result. Opening a link works the numbers out again with the current prices and code.
 
 That last choice keeps the database small and lets a fix reach old reports. The cost is that a shared number can change when a price does.
@@ -49,6 +53,7 @@ That last choice keeps the database small and lets a fix reach old reports. The 
 | TypeScript and Zod | The same definition checks data while I write code and while the site runs. |
 | Postgres on Neon | Reports and leads are simple rows. It connects over HTTP, which suits functions that start and stop. |
 | Gemini 3.5 Flash-Lite | Turning a short text into fields is easy work, so a small model is enough. |
+| Gmail over SMTP | Resend was my first choice, but without a domain it only delivers to its owner. Any SMTP service can replace Gmail by changing two variables. |
 | No AI in the calculator | A saving has to be the same every time and checkable by hand. |
 
 ## Limits on the AI
