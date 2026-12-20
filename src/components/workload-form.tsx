@@ -64,8 +64,12 @@ export function WorkloadForm({ canDescribe }: { canDescribe: boolean }) {
               </button>
             )}
           </div>
+          <p className="mt-2 max-w-prose text-sm text-pretty text-muted">
+            Don&apos;t know your tokens? Find the month&apos;s total input and output tokens on your
+            provider&apos;s usage page, then divide each by your number of requests.
+          </p>
 
-          <ol className="mt-4">
+          <ol className="mt-6">
             {drafts.map((draft, index) => (
               <li key={draft.id} className="border-t border-line pt-6 pb-10">
                 <LineFields

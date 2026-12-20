@@ -33,7 +33,7 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
   {
     question: "Does it work for Copilot, ChatGPT or Claude subscriptions?",
     answer:
-      "No. Those charge per person, so using fewer tokens doesn't change the price. This is for products that call a model through an API and pay by the token.",
+      "No. Those charge a price per person, and some add extra charges for heavy use. This tool doesn't cover either. It's for products that call a model through an API and pay by the token.",
   },
   {
     question: "Why is it free?",

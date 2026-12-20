@@ -38,7 +38,7 @@ Your current bill is your usage multiplied by the list price, so it's as accurat
 Sometimes. We compare models by public benchmark scores, and those can't see your work. Run 50 of your own requests through the new model and compare the answers before you switch.
 
 **Does it work for Copilot, ChatGPT or Claude subscriptions?**
-No. Those charge per person, so using fewer tokens doesn't change the price. This is for products that call a model through an API and pay by the token.
+No. Those charge a price per person, and some add extra charges for heavy use. This tool doesn't cover either. It's for products that call a model through an API and pay by the token.
 
 **Why is it free?**
 Meterline sells AI capacity at a discount, and some people with large bills will want that. If your saving is small, the report says so and doesn't try to sell you anything.
