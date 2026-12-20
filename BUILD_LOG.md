@@ -26,7 +26,7 @@
 
 ## Day 3 — 2026-12-21
 
-**Hours worked:** to be added at the end of the day
+**Hours worked:** 3
 
 **Shipped today:** Started just after midnight. The report now says how much of the saving depends on changing models, and how much is possible without it. In the example, $749.40 of the $768.54 a month needs a new model, and keeping the current one would still save $327.00. Finished the README, with screenshots, setup steps, the five main decisions and what's missing. 96 tests pass.
 
