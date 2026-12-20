@@ -28,10 +28,10 @@
 
 **Hours worked:** 3
 
-**Shipped today:** Started just after midnight. The report now says how much of the saving depends on changing models, and how much is possible without it. In the example, $749.40 of the $768.54 a month needs a new model, and keeping the current one would still save $327.00. Finished the README, with screenshots, setup steps, the five main decisions and what's missing. Checked the project against the assignment and fixed four gaps: large savings now offer a call, the monthly cost before and after is big enough to read at a glance, the report says why the savings go in that order, and the architecture document explains why email goes through Gmail. 96 tests pass.
+**Shipped today:** Started just after midnight. The report now says how much of the saving depends on changing models, and how much is possible without it. In the example, $749.40 of the $768.54 a month needs a new model, and keeping the current one would still save $327.00. Finished the README, with screenshots, setup steps, the five main decisions and what's missing. Checked the project against the assignment and fixed four gaps: large savings now offer a call, the monthly cost before and after is big enough to read at a glance, the report says why the savings go in that order, and the architecture document explains why email goes through Gmail. 96 tests pass. Wrote the retrospective.
 
 **Learned:** A number can be correct and still hard to believe. The example bill drops by 98%, because GPT-4o is an old model and its replacement costs far less. All three people I asked said they'd want proof or trust before using a tool like this. Showing the smaller saving that needs no new model is more useful than only showing the big one.
 
 **Stuck on:** Deciding what to do about the 98%. I checked that it follows from the list prices and the model ratings, so I left the maths alone and changed how the page explains it.
 
-**Tomorrow:** Finish the retrospective and plan the demo video.
+**Tomorrow:** Plan and record the demo video, and add its link to the README.
