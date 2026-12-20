@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: `Your savings | ${SITE_NAME}` };
 
 export default function ReportPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+    <main className="mx-auto w-full max-w-6xl px-5 pt-8 pb-12 sm:px-8 sm:pt-10 sm:pb-16">
       {/* Each part is hidden when the service it needs isn't set up. */}
       <SavedReport
         canShare={Boolean(process.env.DATABASE_URL)}

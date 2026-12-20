@@ -23,14 +23,14 @@ export async function generateMetadata({ params }: PageProps<"/r/[id]">): Promis
     description,
     // Only people with the link should find it, not search engines.
     robots: { index: false },
-    openGraph: { title, description, type: "article" },
+    openGraph: { title, description, type: "article", siteName: SITE_NAME },
     twitter: { card: "summary_large_image", title, description },
   };
 }
 
 export default function SharedReportPage({ params }: PageProps<"/r/[id]">) {
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+    <main className="mx-auto w-full max-w-6xl px-5 pt-8 pb-12 sm:px-8 sm:pt-10 sm:pb-16">
       <Link href="/" className="link mb-8 inline-flex min-h-11 items-center">
         Check your own AI bill
       </Link>

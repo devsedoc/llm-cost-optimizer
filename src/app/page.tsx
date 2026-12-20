@@ -4,7 +4,7 @@ import { PROVIDERS } from "@/lib/pricing/providers";
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+    <main className="mx-auto w-full max-w-6xl px-5 pt-8 pb-12 sm:px-8 sm:pt-10 sm:pb-16">
       <h1 className="max-w-2xl text-4xl leading-tight font-medium tracking-tight text-balance sm:text-5xl">
         See what your AI features cost each month
       </h1>

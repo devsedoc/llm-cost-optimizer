@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { buildReport } from "@/lib/engine";
 import { dollars, wholeDollars } from "@/lib/format";
 import { findReport } from "@/lib/reports";
+import { SITE_NAME } from "@/lib/site";
 
 export const alt = "What this AI workload costs now, and what it could cost";
 export const size = { width: 1200, height: 630 };
@@ -30,6 +31,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           color: COLORS.ink,
         }}
       >
+        <div style={{ fontSize: 32, color: COLORS.muted }}>{SITE_NAME}</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 44 }}>{efficient ? "This AI bill is" : "This AI bill could drop by"}</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 24, marginTop: 8 }}>

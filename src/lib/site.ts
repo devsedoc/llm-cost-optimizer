@@ -1,1 +1,1 @@
-export const SITE_NAME = "LLM Cost Optimizer";
+export const SITE_NAME = "ModelThrift";

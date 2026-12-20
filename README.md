@@ -1,4 +1,4 @@
-# LLM Cost Optimizer
+# ModelThrift
 
 A free tool for teams that pay for LLM APIs. Describe your workload and it shows what you spend each month, what you could spend, and which changes get you there.
 
