@@ -2,7 +2,7 @@
 
 A free tool for teams that pay for LLM APIs. Describe your workload and it shows what you spend each month, what you could spend, and which changes get you there.
 
-Work in progress. So far the repo has the cost engine (`src/lib/engine.ts`) and its data. Every price is listed in [PRICING_SOURCES.md](PRICING_SOURCES.md), and [MODEL_TIERS.md](MODEL_TIERS.md) explains how models are rated.
+Work in progress. You can describe a workload, see its monthly bill and get a report on how to cut it. The maths is in `src/lib/engine.ts`. Every price is listed in [PRICING_SOURCES.md](PRICING_SOURCES.md), and [MODEL_TIERS.md](MODEL_TIERS.md) explains how models are rated.
 
 ## Quick start
 

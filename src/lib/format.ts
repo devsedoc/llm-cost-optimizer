@@ -1,9 +1,23 @@
-/** Always two decimals, so figures line up in a column. Tiny prices keep more digits. */
+/** Always two decimals, so figures line up in a column. */
 export function dollars(amount: number): string {
+  return amount.toLocaleString("en-US", { style: "currency", currency: "USD" });
+}
+
+/** A price per million tokens, which can be a fraction of a cent. */
+export function unitPrice(amount: number): string {
   return amount.toLocaleString("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: amount > 0 && amount < 1 ? 4 : 2,
+    maximumFractionDigits: 4,
+  });
+}
+
+/** For headlines, where cents are noise. */
+export function wholeDollars(amount: number): string {
+  return amount.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
   });
 }
 

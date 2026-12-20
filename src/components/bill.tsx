@@ -1,5 +1,5 @@
 import { listPriceItems, type WorkloadLine } from "@/lib/engine";
-import { compactNumber, dollars, longDate } from "@/lib/format";
+import { compactNumber, dollars, longDate, unitPrice } from "@/lib/format";
 import { MODELS } from "@/lib/pricing/models";
 import { PRICES_CHECKED_ON } from "@/lib/pricing/providers";
 import { TASK_LABELS } from "@/lib/workload";
@@ -64,7 +64,7 @@ function BillLine({ number, line }: { number: number; line: WorkloadLine | null 
             <dt>
               {item.label}{" "}
               <span className="text-bill-muted">
-                {compactNumber(item.millionTokens * 1_000_000)} × {dollars(item.pricePerMillion)}/M
+                {compactNumber(item.millionTokens * 1_000_000)} × {unitPrice(item.pricePerMillion)}/M
               </span>
             </dt>
             <dd className="ml-auto font-mono">{dollars(item.cost)}</dd>

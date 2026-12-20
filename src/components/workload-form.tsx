@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { listPriceItems } from "@/lib/engine";
 import { dollars } from "@/lib/format";
 import { MODELS } from "@/lib/pricing/models";
@@ -101,6 +102,14 @@ export function WorkloadForm({ canDescribe }: { canDescribe: boolean }) {
 
       <div className="lg:sticky lg:top-8 lg:self-start">
         <Bill rows={rows} total={total} />
+        {total > 0 && (
+          <Link
+            href="/report"
+            className="mt-6 flex h-12 items-center justify-center rounded-lg bg-ink px-4 font-medium text-page transition-opacity hover:opacity-90"
+          >
+            See how to cut this bill
+          </Link>
+        )}
       </div>
     </div>
   );

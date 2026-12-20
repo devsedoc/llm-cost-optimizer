@@ -200,18 +200,18 @@ function describeSwitch(from: Model, to: Model): string {
   return from.provider === to.provider ? quality : `${quality} Needs a new provider.`;
 }
 
-function reasonFor(lever: Lever, line: WorkloadLine, before: Plan, after: Plan): string {
+function reasonFor(lever: Lever, line: WorkloadLine, after: Plan): string {
   switch (lever) {
     case "model":
-      return `${after.model.name} is the cheapest option that meets your quality bar (${LOWEST_TIER[line.quality]}). ${describeSwitch(before.model, after.model)}`;
+      return `${after.model.name} is the cheapest model we rate ${LOWEST_TIER[line.quality]} or better for this work.`;
     case "caching":
-      return `${line.repeatedPrefixPercent}% of your input repeats, and cached tokens cost less than new ones.`;
+      return `${Math.round(line.repeatedPrefixPercent)}% of your input repeats, and cached tokens cost less than new ones.`;
     case "batch":
-      return `${line.delayablePercent}% of requests can wait up to 24 hours, so they can use the cheaper batch price.`;
+      return `${Math.round(line.delayablePercent)}% of requests can wait up to 24 hours, so they can use the cheaper batch price.`;
     case "routing":
       return `We assume ${ROUTED_SHARE * 100}% of requests are easy enough for ${after.easyModel!.name}, because we can't see how hard yours are.`;
     case "committed":
-      return `Assumes a flat ${COMMITTED_DISCOUNT * 100}% off list price for committing to volume. Batch and cached tokens are left out because they are already discounted.`;
+      return `Assumes ${COMMITTED_DISCOUNT * 100}% off list price for committing to a volume, except on batch and cached tokens, which are already discounted.`;
   }
 }
 
@@ -246,7 +246,7 @@ export function optimiseLine(line: WorkloadLine): LineResult {
     levers.push({
       lever,
       monthlySavings: monthlyCost(line, plan) - monthlyCost(line, next),
-      reason: reasonFor(lever, line, plan, next),
+      reason: reasonFor(lever, line, next),
     });
     plan = next;
   }
