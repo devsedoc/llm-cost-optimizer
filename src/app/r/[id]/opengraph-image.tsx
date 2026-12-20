@@ -32,10 +32,19 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 44 }}>{efficient ? "This AI bill is" : "This AI bill could drop by"}</div>
-          <div style={{ fontSize: efficient ? 112 : 168, color: COLORS.accent, letterSpacing: -4 }}>
-            {efficient ? "already well priced" : wholeDollars(annualSavings)}
+          <div style={{ display: "flex", alignItems: "baseline", gap: 24, marginTop: 8 }}>
+            <div
+              style={{
+                fontSize: efficient ? 112 : 168,
+                lineHeight: 1.1,
+                color: COLORS.accent,
+                letterSpacing: -4,
+              }}
+            >
+              {efficient ? "already well priced" : wholeDollars(annualSavings)}
+            </div>
+            {!efficient && <div style={{ fontSize: 44 }}>a year</div>}
           </div>
-          {!efficient && <div style={{ fontSize: 44 }}>a year</div>}
         </div>
         <div style={{ display: "flex", gap: 24 }}>
           <Amount label="Now, a month" value={dollars(currentMonthly)} />

@@ -8,7 +8,7 @@ const replySchema = z.object({ id: z.string() });
 export function ShareLink({ lines }: { lines: WorkloadLine[] }) {
   const [status, setStatus] = useState<"idle" | "saving" | "failed">("idle");
   const [link, setLink] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"yes" | "blocked" | null>(null);
 
   async function createLink() {
     if (status === "saving") return;
@@ -30,12 +30,12 @@ export function ShareLink({ lines }: { lines: WorkloadLine[] }) {
   }
 
   async function copyLink(input: HTMLInputElement) {
-    input.select(); // If copying is blocked, the link is ready for Ctrl+C.
+    input.select(); // So it can still be copied by hand if the browser blocks us.
     try {
       await navigator.clipboard.writeText(input.value);
-      setCopied(true);
+      setCopied("yes");
     } catch {
-      setCopied(false);
+      setCopied("blocked");
     }
   }
 
@@ -79,7 +79,8 @@ export function ShareLink({ lines }: { lines: WorkloadLine[] }) {
       )}
       <p role="status" className="mt-3 empty:hidden">
         {status === "failed" && "Couldn't save the report. Try again in a moment."}
-        {copied && "Copied."}
+        {copied === "yes" && "Copied."}
+        {copied === "blocked" && "Your browser blocked copying. The link is selected, so you can copy it yourself."}
       </p>
     </section>
   );

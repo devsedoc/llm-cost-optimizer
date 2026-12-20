@@ -109,12 +109,11 @@ function Meterline({ report }: { report: Report }) {
       className="mt-12 max-w-2xl rounded-xl border border-line-strong bg-raised p-6 sm:mt-16"
     >
       <h2 id="meterline-title" className="text-xl font-medium">
-        At this size, buy capacity in advance
+        {report.savingsByLever.model > 0
+          ? "Want to pay less without switching models?"
+          : "At this size, buy capacity in advance"}
       </h2>
       <p className="mt-2">
-        {report.savingsByLever.committed > 0
-          ? `${dollars(report.savingsByLever.committed)} of your monthly saving depends on committing to a volume. `
-          : ""}
         Meterline sells AI capacity at a discount to teams that know roughly what they will use.
       </p>
     </section>
