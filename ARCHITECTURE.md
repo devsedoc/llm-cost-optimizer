@@ -1,0 +1,88 @@
+# Architecture
+
+## The system
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    form[Workload form]
+    engine[Cost engine]
+    results[Results page]
+  end
+  subgraph Vercel
+    intake[POST /api/intake]
+    reports[POST /api/reports]
+    leads[POST /api/leads]
+    public["/r/:id page and preview image"]
+  end
+  gemini[Gemini API]
+  db[(Postgres on Neon)]
+  mail[Gmail SMTP]
+
+  form -- plain English --> intake --> gemini
+  intake -- checked form rows --> form
+  form --> engine --> results
+  results -- create a link --> reports --> db
+  results -- email me --> leads --> db
+  leads --> mail
+  intake -. limits .-> db
+  db --> public
+```
+
+The calculator runs in the browser. The server is only needed to read plain English, save a report, send an email or show a shared link. If Gemini, the database and the mail server all stop, a visitor can still fill in the form and see their saving.
+
+## From input to saving
+
+1. **Input.** The visitor fills in the form, or describes their use of AI and Gemini fills it in. Either way it becomes the same form rows, and the visitor can edit them.
+2. **Check.** One Zod schema in `src/lib/workload.ts` decides what a valid row is. The form, the AI's reply, the API and saved reports all go through it.
+3. **Current bill.** Requests × tokens × list price, from `src/lib/pricing/`.
+4. **Savings.** `src/lib/engine.ts` applies five changes in a fixed order: cheaper model, caching, batch, routing, committed volume. Each saving is measured on what's left after the one before it, so nothing is counted twice and they add up to the total.
+5. **Result.** A saved report stores the workload, not the result. Opening a link works the numbers out again with the current prices and code.
+
+That last choice keeps the database small and lets a fix reach old reports. The cost is that a shared number can change when a price does.
+
+## Why this stack
+
+| Choice | Reason |
+| --- | --- |
+| Next.js on Vercel | Shared links need a page and preview image made on the server, because LinkedIn and X don't run JavaScript. One project covers the site and the API. |
+| TypeScript and Zod | The same definition checks data while I write code and while the site runs. |
+| Postgres on Neon | Reports and leads are simple rows. It connects over HTTP, which suits functions that start and stop. |
+| Gemini 3.5 Flash-Lite | Turning a short text into fields is easy work, so a small model is enough. |
+| No AI in the calculator | A saving has to be the same every time and checkable by hand. |
+
+## Limits on the AI
+
+| | Limit |
+| --- | --- |
+| Description length | 2,000 characters |
+| Reply length | 3,000 tokens |
+| Time | 10 seconds, then the visitor is told to use the form |
+| One visitor | 15 an hour |
+| Whole site | 476 calls a day |
+
+**Cost.** One real call used 468 tokens in and 398 out. At $0.30 and $2.50 per million, that is about $0.0011, and it took 3.1 seconds. The worst case is 10,000 tokens in and 3,000 out, which is $0.0105.
+
+**The $5 cap.** Every call is counted at its worst case, and $5 ÷ $0.0105 is 476 calls. Real spending at the cap is nearer 50 cents. I chose to stop early because the alternative is trusting an estimate.
+
+**When the cap is reached,** the box says it's unavailable and the form works as usual. The count resets at midnight UTC. If the database can't be reached, the AI stays off, because the cap can't be checked.
+
+## Keeping things private
+
+- API keys are only read on the server.
+- Emails and company names are in a different table from reports, and the public page never reads it.
+- Link ids are 72 random bits, so they can't be guessed. Search engines are told not to list them.
+- Visitor addresses are stored only as a keyed hash, to count uses.
+- Error logs leave out what the visitor wrote.
+
+## At 10,000 reports a day
+
+That averages one report every 9 seconds, and perhaps two a second at busy times. The calculator wouldn't notice, because it runs in each visitor's browser. These would break, in this order:
+
+1. **The AI cap.** 476 calls would be gone early in the day. If every report used the box, real cost would be about $11 a day, or $105 at worst. I'd move to a paid Gemini plan, count the tokens each call really used, and raise the cap. I'd also save replies to repeated descriptions, such as the example.
+2. **Email.** The site stops at 90 a day. At 15% of reports I'd need 1,500, so I'd use a proper mail service with our own domain, and send from a queue that retries. Today a failed email isn't sent again.
+3. **Shared pages.** Every view reads the database, and preview images are slow to draw. I'd cache both and clear them when prices change.
+4. **The database.** Two writes a second is easy for Postgres. At about 1 KB a report it grows by 300 MB a month, so I'd delete unopened reports after 90 days.
+5. **Hosting.** Vercel's free plan is for personal projects, so this would need a paid one.
+
+I'd also add error alerts. Today I'd only find out about a failure by reading the logs.
