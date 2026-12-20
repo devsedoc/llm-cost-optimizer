@@ -9,7 +9,7 @@ const replySchema = z.object({ emailed: z.boolean(), path: z.string() });
 const COPY = {
   report: {
     title: "Email me this report",
-    note: "We'll send one email with a link to this page. If your saving is over $1,000 a month, Meterline may write to you about it.",
+    note: "We'll send one email with a link to this page. If your saving is over $1,000 a month, Meterline may also write to offer a call.",
     button: "Send it",
   },
   "price-alert": {
@@ -49,7 +49,7 @@ export function LeadForm({ lines, wants }: { lines: WorkloadLine[]; wants: Lead[
 
   return (
     <section aria-labelledby="lead-title" className="mt-12 max-w-2xl">
-      <h2 id="lead-title" className="text-xl font-medium">
+      <h2 id="lead-title" className="scroll-mt-8 text-xl font-medium">
         {copy.title}
       </h2>
       <p className="mt-2 text-pretty text-muted">{copy.note}</p>

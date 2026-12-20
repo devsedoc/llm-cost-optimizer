@@ -48,7 +48,7 @@ export function SavedReport({ canShare, canEmail }: { canShare: boolean; canEmai
           {skipped === 1 ? "it isn't" : "they aren't"} counted here.
         </p>
       )}
-      <ReportView lines={lines}>
+      <ReportView lines={lines} canEmail={canEmail}>
         {canEmail && <LeadForm key={`lead ${workload}`} lines={lines} wants={efficient ? "price-alert" : "report"} />}
         {canShare && <ShareLink key={`share ${workload}`} lines={lines} />}
       </ReportView>

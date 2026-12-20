@@ -16,12 +16,14 @@ interface ReportViewProps {
   lines: WorkloadLine[];
   /** True when the reader may not be the person whose bill this is. */
   shared?: boolean;
+  /** True when `children` include the email form, so the page can link to it. */
+  canEmail?: boolean;
   /** Shown after the chart, such as the share button. */
   children?: ReactNode;
 }
 
 /** Everything a report shows. It needs only the workload, so a shared link can reuse it. */
-export function ReportView({ lines, shared = false, children }: ReportViewProps) {
+export function ReportView({ lines, shared = false, canEmail = false, children }: ReportViewProps) {
   const report = buildReport(lines);
 
   return (
@@ -29,13 +31,17 @@ export function ReportView({ lines, shared = false, children }: ReportViewProps)
       <Headline report={report} shared={shared} />
       {report.monthlySavings > 0 && (
         <section aria-labelledby="chart-title" className="mt-12 max-w-2xl sm:mt-16">
-          <h2 id="chart-title" className="mb-6 text-xl font-medium">
+          <h2 id="chart-title" className="text-xl font-medium">
             Where the saving comes from each month
           </h2>
+          <p className="mt-2 mb-6 text-pretty text-muted">
+            Worked out from top to bottom. The model comes first because it sets the price of
+            everything below it. Each step counts only what is left.
+          </p>
           <SavingsChart report={report} />
         </section>
       )}
-      {report.verdict === "talk-to-meterline" && <Meterline report={report} />}
+      {report.verdict === "talk-to-meterline" && <Meterline report={report} canEmail={canEmail} />}
       {children}
 
       <section aria-labelledby="lines-title" className="mt-16">
@@ -95,14 +101,20 @@ function Headline({ report, shared }: { report: Report; shared: boolean }) {
         {shared ? "This AI bill could drop by" : "You could save"}{" "}
         <span className="text-accent">{wholeDollars(annualSavings)}</span> a year
       </h1>
-      <p className="mt-4 max-w-xl text-lg text-pretty text-muted">
-        That takes the bill from {dollars(currentMonthly)} to {dollars(optimisedMonthly)} a month,{" "}
-        {dollars(monthlySavings)} less.
-      </p>
+      <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-4">
+        <div>
+          <dt className="text-muted">Now, each month</dt>
+          <dd className="mt-1 font-mono text-2xl font-medium sm:text-3xl">{dollars(currentMonthly)}</dd>
+        </div>
+        <div>
+          <dt className="text-muted">After these changes</dt>
+          <dd className="mt-1 font-mono text-2xl font-medium sm:text-3xl">{dollars(optimisedMonthly)}</dd>
+        </div>
+      </dl>
       {switching > 0 && (
-        <p className="mt-4 max-w-xl text-pretty">
-          {dollars(switching)} of that comes from changing models, so test that first. Without
-          changing models, the other steps would save {dollars(report.savingsWithoutSwitching)} a
+        <p className="mt-8 max-w-xl text-pretty">
+          {dollars(switching)} of the {dollars(monthlySavings)} monthly saving comes from changing
+          models, so test that first. Without changing models, the other steps would save {dollars(report.savingsWithoutSwitching)} a
           month.
         </p>
       )}
@@ -110,7 +122,7 @@ function Headline({ report, shared }: { report: Report; shared: boolean }) {
   );
 }
 
-function Meterline({ report }: { report: Report }) {
+function Meterline({ report, canEmail }: { report: Report; canEmail: boolean }) {
   return (
     <section
       aria-labelledby="meterline-title"
@@ -124,6 +136,11 @@ function Meterline({ report }: { report: Report }) {
       <p className="mt-2">
         Meterline sells AI capacity at a discount to teams that know roughly what they will use.
       </p>
+      {canEmail && (
+        <a href="#lead-title" className="button mt-4 inline-flex items-center">
+          Ask for a call
+        </a>
+      )}
     </section>
   );
 }
