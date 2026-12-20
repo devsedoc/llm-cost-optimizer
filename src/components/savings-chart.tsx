@@ -23,7 +23,7 @@ export function SavingsChart({ report }: { report: Report }) {
 
   return (
     <ol className="space-y-5">
-      <Step label="You pay now" amount={dollars(currentMonthly)} strong>
+      <Step label="Today" amount={dollars(currentMonthly)} strong>
         <div className="h-full rounded-r bg-ink" style={{ width: "100%" }} />
       </Step>
       {steps.map(({ lever, saving, left }) => (
@@ -34,7 +34,7 @@ export function SavingsChart({ report }: { report: Report }) {
           />
         </Step>
       ))}
-      <Step label="You could pay" amount={dollars(optimisedMonthly)} strong>
+      <Step label="After these changes" amount={dollars(optimisedMonthly)} strong>
         <div className="h-full min-w-0.5 rounded-r bg-ink" style={{ width: percent(optimisedMonthly) }} />
       </Step>
     </ol>

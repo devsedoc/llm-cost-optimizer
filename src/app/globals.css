@@ -61,6 +61,19 @@
     text-underline-offset: 4px;
   }
 
+  .button {
+    height: 2.75rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: background-color 150ms;
+
+    &:hover {
+      background: var(--raised);
+    }
+  }
+
   /* The torn bottom edge: a solid sheet above a row of small teeth. */
   .bill {
     background: var(--bill-paper);

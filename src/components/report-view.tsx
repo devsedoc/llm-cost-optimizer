@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { buildReport, type LineResult, type Report, type WorkloadLine } from "@/lib/engine";
 import { dollars, longDate, wholeDollars } from "@/lib/format";
 import { MODELS } from "@/lib/pricing/models";
@@ -11,13 +12,21 @@ function modelName(id: string): string {
   return MODELS.find((model) => model.id === id)!.name;
 }
 
+interface ReportViewProps {
+  lines: WorkloadLine[];
+  /** True when the reader may not be the person whose bill this is. */
+  shared?: boolean;
+  /** Shown after the chart, such as the share button. */
+  children?: ReactNode;
+}
+
 /** Everything a report shows. It needs only the workload, so a shared link can reuse it. */
-export function ReportView({ lines }: { lines: WorkloadLine[] }) {
+export function ReportView({ lines, shared = false, children }: ReportViewProps) {
   const report = buildReport(lines);
 
   return (
     <>
-      <Headline report={report} />
+      <Headline report={report} shared={shared} />
       {report.monthlySavings > 0 && (
         <section aria-labelledby="chart-title" className="mt-12 max-w-2xl sm:mt-16">
           <h2 id="chart-title" className="mb-6 text-xl font-medium">
@@ -27,6 +36,7 @@ export function ReportView({ lines }: { lines: WorkloadLine[] }) {
         </section>
       )}
       {report.verdict === "talk-to-meterline" && <Meterline report={report} />}
+      {children}
 
       <section aria-labelledby="lines-title" className="mt-16">
         <h2 id="lines-title" className="text-xl font-medium">
@@ -61,19 +71,19 @@ export function ReportView({ lines }: { lines: WorkloadLine[] }) {
   );
 }
 
-function Headline({ report }: { report: Report }) {
+function Headline({ report, shared }: { report: Report; shared: boolean }) {
   const { currentMonthly, optimisedMonthly, monthlySavings, annualSavings, verdict } = report;
   if (verdict === "already-efficient") {
     return (
       <>
         <h1 className="max-w-3xl text-4xl leading-tight font-medium tracking-tight text-balance sm:text-5xl">
-          You&apos;re already spending well
+          {shared ? "This AI bill is already well priced" : "You're already spending well"}
         </h1>
         <p className="mt-4 max-w-xl text-lg text-pretty text-muted">
-          You pay {dollars(currentMonthly)} a month.{" "}
+          The bill is {dollars(currentMonthly)} a month.{" "}
           {monthlySavings >= 0.01
             ? `The most we could find to cut is ${dollars(monthlySavings)}, which may not be worth the work.`
-            : "We couldn't find a cheaper setup that meets your needs."}
+            : "We couldn't find a cheaper setup that does the same job."}
         </p>
       </>
     );
@@ -81,10 +91,11 @@ function Headline({ report }: { report: Report }) {
   return (
     <>
       <h1 className="max-w-3xl text-4xl leading-tight font-medium tracking-tight text-balance sm:text-5xl">
-        You could save <span className="text-accent">{wholeDollars(annualSavings)}</span> a year
+        {shared ? "This AI bill could drop by" : "You could save"}{" "}
+        <span className="text-accent">{wholeDollars(annualSavings)}</span> a year
       </h1>
       <p className="mt-4 max-w-xl text-lg text-pretty text-muted">
-        That takes your bill from {dollars(currentMonthly)} to {dollars(optimisedMonthly)} a month,{" "}
+        That takes the bill from {dollars(currentMonthly)} to {dollars(optimisedMonthly)} a month,{" "}
         {dollars(monthlySavings)} less.
       </p>
     </>

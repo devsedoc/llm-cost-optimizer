@@ -9,6 +9,7 @@ import {
   blankDraft,
   editDraft,
   isBlank,
+  MAX_USES,
   parseDraft,
   QUALITY_LABELS,
   TASK_LABELS,
@@ -82,13 +83,15 @@ export function WorkloadForm({ canDescribe }: { canDescribe: boolean }) {
             ))}
           </ol>
 
-          <button
-            type="button"
-            className="h-11 rounded-lg border border-line-strong px-4 font-medium transition-colors hover:bg-raised"
-            onClick={() => setDrafts([...drafts, blankDraft(crypto.randomUUID())])}
-          >
-            Add another use of AI
-          </button>
+          {drafts.length < MAX_USES && (
+            <button
+              type="button"
+              className="button"
+              onClick={() => setDrafts([...drafts, blankDraft(crypto.randomUUID())])}
+            >
+              Add another use of AI
+            </button>
+          )}
 
           {/* On small screens the bill is below the form, so keep its total in view. */}
           <p className="sticky bottom-0 mt-8 flex min-h-16 items-center justify-between gap-4 border-t border-line-strong bg-page lg:hidden">

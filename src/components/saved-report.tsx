@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { parseDraft } from "@/lib/workload";
 import { ReportView } from "./report-view";
+import { ShareLink } from "./share-link";
 import { useDrafts } from "./use-drafts";
 
 const noUpdates = () => () => {};
 
 /** The report for the workload saved in this browser. */
-export function SavedReport() {
+export function SavedReport({ canShare }: { canShare: boolean }) {
   const [drafts] = useDrafts();
   // The server can't see saved work, so it must not claim there is none.
   const inBrowser = useSyncExternalStore(noUpdates, () => true, () => false);
@@ -42,7 +43,9 @@ export function SavedReport() {
           {skipped === 1 ? "it isn't" : "they aren't"} counted here.
         </p>
       )}
-      <ReportView lines={lines} />
+      <ReportView lines={lines}>
+        {canShare && <ShareLink key={JSON.stringify(lines)} lines={lines} />}
+      </ReportView>
     </>
   );
 }

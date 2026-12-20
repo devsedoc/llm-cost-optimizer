@@ -9,10 +9,12 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "db:setup": "node --env-file=.env.local scripts/setup-db.ts",
     "docs": "node scripts/write-docs.ts",
     "try-intake": "node --env-file=.env.local scripts/try-intake.ts"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

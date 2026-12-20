@@ -5,6 +5,8 @@ import type { WorkloadLine } from "./engine.ts";
 /** Longest plain-English description we read. Limits what one request can cost. */
 export const MAX_DESCRIPTION_LENGTH = 2000;
 
+export const MAX_USES = 20;
+
 export const TASK_LABELS = {
   chat: "Chat",
   classification: "Classification or extraction",
@@ -43,6 +45,9 @@ export const workloadLineSchema = z.object({
   repeatedPrefixPercent: percent,
   delayablePercent: percent,
 }) satisfies z.ZodType<WorkloadLine>;
+
+/** A whole workload, as it is saved and shared. */
+export const workloadSchema = z.array(workloadLineSchema).min(1).max(MAX_USES);
 
 /** What the form holds while someone is typing: numbers stay as text so a field can be empty. */
 const draftFields = z.object({

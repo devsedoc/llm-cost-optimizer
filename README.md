@@ -18,6 +18,8 @@ Open http://localhost:3000.
 
 The plain-English box needs a Gemini API key, which is free from [Google AI Studio](https://aistudio.google.com/apikey). Put it in `.env.local`. Without one, the box is hidden and the form works as usual.
 
+Share links need a Postgres database. Create a free one at [Neon](https://neon.tech), put its connection string in `.env.local` as `DATABASE_URL`, then run `npm run db:setup`. Without one, the share button is hidden.
+
 ## Checks
 
 ```bash
