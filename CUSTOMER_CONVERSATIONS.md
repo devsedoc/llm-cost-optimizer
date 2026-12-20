@@ -4,13 +4,13 @@ I asked three people the same ten questions on 19 and 20 December 2026. All thre
 
 **None of them clearly matches the user I built this for**, who pays for a model by the token inside a product. All three described coding tools. Finding someone who does match is the first thing I'd do next.
 
-## 1. V.B., backend developer
+## 1. V.S., backend developer (my brother)
 
 - **Company:** early-stage startup, Series A
 - **AI spend:** $20 a month, on an individual plan
 - **Uses it for:** coding and debugging, mostly with Claude Opus
 
-V.B. picked the model on quality alone: "These models deliver the best results for coding-related tasks." The price is fixed, so there is no bill to worry about. What can run out is the plan's usage limit.
+V.S. picked the model on quality alone: "These models deliver the best results for coding-related tasks." The price is fixed, so there is no bill to worry about. What can run out is the plan's usage limit.
 
 > "Cost reduction isn't a major concern since I use an individual plan."
 
@@ -20,11 +20,11 @@ I asked what would make a "you can save 40%" claim believable. The answer wasn't
 
 > "I'll first check user reviews and feedback before considering whether to use it."
 
-**Most surprising:** V.B. already does what my tool recommends, which is sending less to the model, but to stay under a limit and not to save money. I had assumed that people who care about tokens care about cost.
+**Most surprising:** V.S. already does what my tool recommends, which is sending less to the model, but to stay under a limit and not to save money. I had assumed that people who care about tokens care about cost.
 
 **What it changed:** it ruled out a group I might have aimed at. GTM.md now says the tool is not for people on a personal plan, and the FAQ says so too. The reviews answer is a problem I haven't solved. I have no real users to quote, so the page shows no testimonials and links to the source of every price instead.
 
-## 2. My sister, software engineer
+## 2. K.S., software engineer (my sister)
 
 - **Company:** large enterprise, where she works through a services firm
 - **AI spend:** paid by the company. She didn't know the team's total, and pointed to GitHub's list price of $19 to $39 per person a month
@@ -46,7 +46,7 @@ She gave a rough guess for requests and tokens, then said she had no confirmed f
 
 **What it changed:** I corrected that FAQ answer. It now says some plans charge extra for heavy use, and that this tool doesn't cover them. Her team's fix, cheaper models for routine work, is the same as the routing step in the cost engine, so I know a real team does it.
 
-## 3. My brother, head of engineering
+## 3. D.S., head of engineering (my brother)
 
 - **Company:** growth stage, 80 to 100 people, 15 to 20 of them engineers
 - **AI spend:** ₹65,000 to ₹70,000 a month on tools for the engineering team, "excluding AI infrastructure costs"
