@@ -14,7 +14,7 @@
 
 ## Day 2 — 2026-12-20
 
-**Hours worked:** To be added
+**Hours worked:** 4
 
 **Shipped today:** Ran the plain-English box on the real Gemini model with 11 test descriptions and fixed how it marks guesses. Built the results page: yearly saving, a chart of which change saves how much, the steps for each use of AI with a reason, and the three best models for it. A small bill gets an honest "you're already spending well", and a large one points to Meterline. Added share links: reports are saved in a Postgres database on Neon, and each gets a public page and a preview image with the yearly saving. Added a form that emails the report, or signs up a visitor with a small bill for price alerts. Each visitor now has an hourly limit, and the AI stops for the day before it could cost $5. A real report email arrived through Gmail. Price alerts are saved, but nothing sends them yet. 94 tests pass. Named the app ModelThrift, after finding that TokenTrim was taken, and put it online at https://modelthrift.vercel.app. Lighthouse on mobile: 99 for performance on the home page and 100 on a shared report, with 100 for accessibility and best practices on both. Wrote first versions of the go-to-market, unit economics, landing copy and metrics documents, and changed the headline to match.
 
