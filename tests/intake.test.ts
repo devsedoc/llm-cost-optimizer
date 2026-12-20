@@ -51,6 +51,20 @@ describe("readIntakeReply", () => {
     ]);
   });
 
+  it.each([
+    ["a listed model named in full", "modelId", "We run GPT-4o", "GPT-4o", false],
+    ["a model that isn't listed", "modelId", "We run Llama 3 70B", "Llama 3 70B", true],
+    ["only the brand", "modelId", "We run GPT", "GPT", true],
+    ["a skipped word", "requestsPerMonth", "8,000 chats a day.", "8,000 a day", false],
+    ["words in another order", "requestsPerMonth", "a day, 8,000 chats", "8,000 a day", true],
+    ["an amount from vague words", "repeatedPrefixPercent", "same prompt har baar", "same prompt", true],
+    ["waiting described without a number", "delayablePercent", "can wait overnight", "can wait", false],
+  ] as const)("handles %s", (_, field, description, quoted, isGuess) => {
+    const quotes = { ...line.quotes, [field]: quoted };
+    const [draft] = readIntakeReply(reply({ quotes }), description)!;
+    expect(draft.guessed!.includes(field)).toBe(isGuess);
+  });
+
   it("accepts a reply that found no workload", () => {
     expect(readIntakeReply('{"lines":[]}', "hello")).toEqual([]);
   });
