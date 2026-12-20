@@ -4,7 +4,7 @@ A free tool for teams that pay for LLM APIs. Describe your workload and it shows
 
 **Live site:** https://modelthrift.vercel.app
 
-Work in progress. You can describe a workload, see its monthly bill and get a report on how to cut it. The maths is in `src/lib/engine.ts`. Every price is listed in [PRICING_SOURCES.md](PRICING_SOURCES.md), and [MODEL_TIERS.md](MODEL_TIERS.md) explains how models are rated. [ARCHITECTURE.md](ARCHITECTURE.md) shows how it fits together, and [TESTS.md](TESTS.md) lists every test.
+Work in progress. You can describe a workload, see its monthly bill and get a report on how to cut it. The maths is in `src/lib/engine.ts`. Every price is listed in [PRICING_SOURCES.md](PRICING_SOURCES.md), and [MODEL_TIERS.md](MODEL_TIERS.md) explains how models are rated. [ARCHITECTURE.md](ARCHITECTURE.md) shows how it fits together, [TESTS.md](TESTS.md) lists every test, and [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) has what three people told me.
 
 ## Quick start
 

@@ -36,5 +36,5 @@ My guesses predict six (200 × 20% × 15%). If they were right, seeing one or no
 
 What I'd do depends on which number failed:
 
-- **Few large savings:** the audience is wrong. Both people I've spoken to so far pay per seat, not per token. I'd build a seat calculator, or look for larger companies.
+- **Few large savings:** the audience is wrong. All three people I've asked described coding tools, not a product that pays by the token. I'd build a seat calculator, or look for larger companies.
 - **Large savings that nobody keeps:** the trust is wrong. I'd stop estimating quality from benchmarks, and let people compare two models on their own requests.

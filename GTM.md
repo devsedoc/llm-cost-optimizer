@@ -4,7 +4,7 @@
 
 The CTO or first backend engineer at a seed to Series A software company of 5 to 40 people. They have an AI feature in production, they pay OpenAI or Anthropic by the token, and the bill is between $2,000 and $20,000 a month. At that size it's big enough to hurt, but nobody has the job of watching it.
 
-**Not for:** people whose AI comes as a monthly seat, such as Copilot or Claude Pro. The first two people I spoke to both work that way. The calculator can't help them, because a seat costs the same however few tokens it uses.
+**Not for:** people whose AI comes as a monthly seat, such as Copilot or Claude Pro. All three people in [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) described tools like these. Some seats add charges for heavy use, but the calculator doesn't cover those plans.
 
 ## When they need it
 
