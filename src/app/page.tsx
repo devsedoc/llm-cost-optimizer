@@ -1,3 +1,4 @@
+import { Faq } from "@/components/faq";
 import { WorkloadForm } from "@/components/workload-form";
 import { MODELS } from "@/lib/pricing/models";
 import { PROVIDERS } from "@/lib/pricing/providers";
@@ -14,6 +15,7 @@ export default function Home() {
       </p>
       {/* The box needs an AI key, and a database to keep the spending cap. Without them, only the form shows. */}
       <WorkloadForm canDescribe={Boolean(process.env.GEMINI_API_KEY && process.env.DATABASE_URL)} />
+      <Faq />
     </main>
   );
 }
