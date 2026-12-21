@@ -30,7 +30,118 @@ Always fill in every field.
 quotes: for each field, copy the exact words from the description that state its value. Use an empty string when you chose a typical value, worked from a vague word such as "lots", or swapped in a model that is not in the list. An empty string is better than a weak quote.
 ```
 
-The visitor's text is sent separately, as the input. The reply has to match a JSON schema built from the same rules that check the form.
+The visitor's text is sent separately, as the input.
+
+### Output schema
+
+Gemini has to reply in this shape. It is built from the same rules that check the form, and the code checks the reply against those rules again, because a reply can still be cut off or wrong.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "lines": {
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "modelId": {
+            "type": "string",
+            "enum": [ "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-4.1", "gpt-4o", "gpt-4o-mini", "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-sonnet-4-6", "claude-haiku-4-5", "gemini-4-carbon", "gemini-4-neon", "gemini-helium", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "mistral-large-4", "mistral-5-flash", "mistral-5-nano", "deepseek-v4-pro", "deepseek-flash", "openai/gpt-oss-120b", "openai/gpt-oss-20b" ]
+          },
+          "inputTokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "outputTokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200000
+          },
+          "task": {
+            "type": "string",
+            "enum": [ "chat", "classification", "summarisation", "code", "rag", "agentic" ]
+          },
+          "quality": {
+            "type": "string",
+            "enum": [ "frontier", "good-enough", "cheapest" ]
+          },
+          "repeatedPrefixPercent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "delayablePercent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "requests": {
+            "type": "number",
+            "minimum": 1
+          },
+          "requestsPer": {
+            "type": "string",
+            "enum": [ "hour", "day", "week", "month", "year" ]
+          },
+          "fixedInstructions": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "unit": {
+                "type": "string",
+                "enum": [ "token", "word", "page", "none" ]
+              }
+            },
+            "required": [ "amount", "unit" ],
+            "additionalProperties": false
+          },
+          "quotes": {
+            "type": "object",
+            "properties": {
+              "modelId": {
+                "type": "string"
+              },
+              "requestsPerMonth": {
+                "type": "string"
+              },
+              "inputTokens": {
+                "type": "string"
+              },
+              "outputTokens": {
+                "type": "string"
+              },
+              "task": {
+                "type": "string"
+              },
+              "quality": {
+                "type": "string"
+              },
+              "repeatedPrefixPercent": {
+                "type": "string"
+              },
+              "delayablePercent": {
+                "type": "string"
+              }
+            },
+            "required": [ "modelId", "requestsPerMonth", "inputTokens", "outputTokens", "task", "quality", "repeatedPrefixPercent", "delayablePercent" ],
+            "additionalProperties": false
+          }
+        },
+        "required": [ "modelId", "inputTokens", "outputTokens", "task", "quality", "repeatedPrefixPercent", "delayablePercent", "requests", "requestsPer", "fixedInstructions", "quotes" ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [ "lines" ],
+  "additionalProperties": false
+}
+```
 
 ### Why it is written this way
 

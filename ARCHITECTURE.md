@@ -35,7 +35,7 @@ The calculator runs in the browser. The server is only needed to read plain Engl
 
 ## From input to saving
 
-1. **Input.** The visitor fills in the form, or describes their use of AI and Gemini fills it in. Either way it becomes the same form rows, and the visitor can edit them.
+1. **Input.** The visitor fills in the form, or describes their use of AI and Gemini fills it in. Gemini only reports what it read, such as "8,000 a day" or "2 pages", and code turns that into monthly requests and tokens. Either way it becomes the same form rows, and the visitor can edit them.
 2. **Check.** One Zod schema in `src/lib/workload.ts` decides what a valid row is. The form, the AI's reply, the API and saved reports all go through it.
 3. **Current bill.** Requests × tokens × list price, from `src/lib/pricing/`.
 4. **Savings.** `src/lib/engine.ts` applies five changes in a fixed order: cheaper model, caching, batch, routing, committed volume. Each saving is measured on what's left after the one before it, so nothing is counted twice and they add up to the total. The order follows what depends on what:
@@ -78,9 +78,9 @@ Someone whose bill is already low can ask to hear when it could go lower. Vercel
 | One visitor | 15 an hour |
 | Whole site | 476 calls a day |
 
-**Cost.** One real call used 468 tokens in and 398 out. At $0.30 and $2.50 per million, that is about $0.0011, and it took 3.1 seconds. The worst case is 10,000 tokens in and 3,000 out, which is $0.0105.
+**Cost.** On 22 December, a description with two uses of AI took 587 tokens in and 427 out. At $0.30 and $2.50 per million, that is about $0.0012. Three calls took 3.5 to 6.1 seconds. The worst case is 10,000 tokens in and 3,000 out, which is $0.0105.
 
-**The $5 cap.** Every call is counted at its worst case, and $5 ÷ $0.0105 is 476 calls. Real spending at the cap is nearer 50 cents. I chose to stop early because the alternative is trusting an estimate.
+**The $5 cap.** Every call is counted at its worst case, and $5 ÷ $0.0105 is 476 calls. Real spending at the cap is nearer 60 cents. I chose to stop early because the alternative is trusting an estimate.
 
 **When the cap is reached,** the box says it's unavailable and the form works as usual. The count resets at midnight UTC. If the database can't be reached, the AI stays off, because the cap can't be checked.
 
@@ -96,7 +96,7 @@ Someone whose bill is already low can ask to hear when it could go lower. Vercel
 
 That averages one report every 9 seconds, and perhaps two a second at busy times. The calculator wouldn't notice, because it runs in each visitor's browser. These would break, in this order:
 
-1. **The AI cap.** 476 calls would be gone early in the day. If every report used the box, real cost would be about $11 a day, or $105 at worst. I'd move to a paid Gemini plan, count the tokens each call really used, and raise the cap. I'd also save replies to repeated descriptions, such as the example.
+1. **The AI cap.** 476 calls would be gone early in the day. If every report used the box, real cost would be about $12 a day, or $105 at worst. I'd move to a paid Gemini plan, count the tokens each call really used, and raise the cap. I'd also save replies to repeated descriptions, such as the example.
 2. **Email.** The site stops at 90 a day. At 15% of reports I'd need 1,500, so I'd use a proper mail service with our own domain, and send from a queue that retries. Today a failed email isn't sent again.
 3. **Shared pages.** Every view reads the database, and preview images are slow to draw. I'd cache both and clear them when prices change.
 4. **The database.** Two writes a second is easy for Postgres. At about 1 KB a report it grows by 300 MB a month, so I'd delete unopened reports after 90 days.
