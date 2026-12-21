@@ -37,7 +37,7 @@ export async function askGeminiForJson(request: JsonRequest): Promise<string> {
       system_instruction: request.instructions,
       input: request.input,
       response_format: { type: "text", mime_type: "application/json", schema: request.schema },
-      generation_config: { thinking_level: "minimal", max_output_tokens: MAX_OUTPUT_TOKENS },
+      generation_config: { temperature: 0, thinking_level: "minimal", max_output_tokens: MAX_OUTPUT_TOKENS },
       store: false,
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),

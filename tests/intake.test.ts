@@ -16,6 +16,7 @@ const line = {
   modelId: "gpt-4o",
   requests: 8000,
   requestsPer: "day",
+  fixedInstructions: { amount: 0, unit: "none" },
   inputTokens: 2500,
   outputTokens: 200,
   task: "chat",
@@ -69,6 +70,52 @@ describe("readIntakeReply", () => {
     const quotes = { ...line.quotes, [field]: quoted };
     const [draft] = readIntakeReply(reply({ quotes }), description)!;
     expect(draft.guessed!.includes(field)).toBe(isGuess);
+  });
+
+  it("adds two pages of instructions to a typical chat and works out the share that repeats", () => {
+    const description = "GPT-4o, 8,000 chats a day. Each one sends the same 2-page instructions.";
+    const [draft] = readIntakeReply(
+      reply({
+        inputTokens: 700,
+        repeatedPrefixPercent: 50,
+        fixedInstructions: { amount: 2, unit: "page" },
+        // The digit in this quote must not make the model's 50 look like the visitor's number.
+        quotes: { ...line.quotes, repeatedPrefixPercent: "the same 2-page instructions" },
+      }),
+      description,
+    )!;
+    // 2 pages x 500 words / 0.75 = 1,333 tokens. 1,333 / (1,333 + 700) = 66%.
+    expect(draft).toMatchObject({ inputTokens: "2,033", repeatedPrefixPercent: "66" });
+    expect(draft.guessed).toEqual(expect.arrayContaining(["inputTokens", "repeatedPrefixPercent"]));
+  });
+
+  it("doesn't add instructions to a total the visitor gave", () => {
+    const description = "GPT-4o, 8,000 chats a day, 3,000 tokens each, 2,000 of them instructions.";
+    const [draft] = readIntakeReply(
+      reply({
+        inputTokens: 3000,
+        fixedInstructions: { amount: 2000, unit: "token" },
+        quotes: { ...line.quotes, inputTokens: "3,000 tokens" },
+      }),
+      description,
+    )!;
+    expect(draft).toMatchObject({ inputTokens: "3,000", repeatedPrefixPercent: "67" });
+    expect(draft.guessed).not.toContain("inputTokens");
+  });
+
+  it("keeps a percentage the visitor gave", () => {
+    const description = "GPT-4o, 8,000 chats a day, 2 pages of instructions, 80% of each request repeats.";
+    const [draft] = readIntakeReply(
+      reply({
+        inputTokens: 700,
+        repeatedPrefixPercent: 80,
+        fixedInstructions: { amount: 2, unit: "page" },
+        quotes: { ...line.quotes, repeatedPrefixPercent: "80% of each request repeats" },
+      }),
+      description,
+    )!;
+    expect(draft.repeatedPrefixPercent).toBe("80");
+    expect(draft.guessed).not.toContain("repeatedPrefixPercent");
   });
 
   it("accepts a reply that found no workload", () => {
