@@ -1,6 +1,6 @@
 # Tests
 
-96 automated tests in 7 files. They need no API key, database or internet, because Gemini, Postgres and the mail server are replaced with fakes.
+111 automated tests in 7 files. They need no API key, database or internet, because Gemini, Postgres and the mail server are replaced with fakes.
 
 ## How to run them
 
@@ -106,6 +106,23 @@ GitHub runs all of them, with lint and type checks, on every push to `main`.
 | stops after five in an hour | The hourly limit |
 | doesn't promise a saving to someone who is already efficient | The email's wording |
 
+## Price alerts: `tests/alerts.test.ts` (15)
+
+| Test | What it covers |
+| --- | --- |
+| emails someone whose bill can go lower, once | The whole daily run, and no repeats |
+| only remembers the bill the first time it sees a sign-up | There is something to compare with |
+| says nothing when prices rise, and compares with the higher bill from then on | Price rises |
+| keeps the old bill after a tiny drop, so small drops add up | Slow changes aren't lost |
+| tries again the next day when an email fails | A mail outage |
+| leaves part of the daily email limit for reports | The 40-a-day limit |
+| skips a workload it can no longer read | A model that was removed |
+| lets nobody in without the secret, or when none is set | Strangers can't start a run |
+| from one bill to another: worth an email or not (4 tests) | The 5% and $1 limits |
+| removes nobody when the link is only opened | Mail scanners |
+| removes every alert for that address, and no others, when the button is pressed | Leaving the list |
+| refuses a broken link | Bad links |
+
 ## Usage limits: `tests/limits.test.ts` (4)
 
 | Test | What it covers |
@@ -120,6 +137,7 @@ GitHub runs all of them, with lint and type checks, on every push to `main`.
 - The real Gemini model on 11 descriptions, with `npm run try-intake`. It isn't in CI because it needs a key and the answers vary.
 - Filling in the form, sharing and emailing on the live site, on 20 December 2026.
 - Eight email requests sent at once against the real database. Exactly five got through.
+- Price alerts, from sign-up to stopping them, against the real database with a pretend mail server.
 - Lighthouse on mobile, against the live site, on 21 December 2026. Performance was 93 on the home page and 99 on a shared report. Accessibility and best practices were 100 on both.
 
 There are no automated browser tests, so a broken button would get past CI.

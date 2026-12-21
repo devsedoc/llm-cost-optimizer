@@ -1,5 +1,5 @@
 import { database } from "@/lib/database";
-import { canSendEmail, sendReportEmail } from "@/lib/email";
+import { canSendEmail, reportEmail, sendEmail } from "@/lib/email";
 import { leadSchema } from "@/lib/leads";
 import { emailsLeft, visitorMay } from "@/lib/limits";
 import { saveReport } from "@/lib/reports";
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   let emailed = false;
   try {
     if (canSendEmail() && (await emailsLeft())) {
-      await sendReportEmail(lead, new URL(path, request.url).href);
+      await sendEmail(lead.email, reportEmail(lead, new URL(path, request.url).href));
       emailed = true;
     }
   } catch (error) {

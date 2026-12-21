@@ -3,6 +3,8 @@ import { vi } from "vitest";
 /** Stands in for Postgres. It remembers rows the way the real tables would. */
 export const reports = new Map<string, unknown>();
 export const leads: unknown[][] = [];
+/** Price alert sign-ups, joined with their report. */
+export const alertRows: Record<string, unknown>[] = [];
 export const counts = new Map<string, number>();
 
 export const query = vi.fn(async (parts: TemplateStringsArray, ...values: unknown[]) => {
@@ -17,12 +19,24 @@ export const query = vi.fn(async (parts: TemplateStringsArray, ...values: unknow
   if (text.startsWith("select lines") && reports.has(values[0] as string)) {
     return [{ lines: reports.get(values[0] as string) }];
   }
+  if (text.startsWith("select leads.id")) return alertRows.map((row) => ({ ...row }));
+  if (text.startsWith("update leads")) {
+    const [bill, id, before] = values;
+    const row = alertRows.find((row) => row.id === id && (before === undefined || row.lowest_bill === before));
+    if (row) row.lowest_bill = bill;
+    return row ? [{ id }] : [];
+  }
+  if (text.startsWith("delete from leads")) {
+    const email = alertRows.find((row) => row.stop_key === values[0])?.email;
+    alertRows.splice(0, Infinity, ...alertRows.filter((row) => row.email !== email));
+  }
   return [];
 });
 
 export function resetDatabase() {
   reports.clear();
   leads.length = 0;
+  alertRows.length = 0;
   counts.clear();
   query.mockClear();
   vi.stubEnv("DATABASE_URL", "postgres://test");

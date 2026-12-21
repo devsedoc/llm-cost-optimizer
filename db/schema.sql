@@ -25,3 +25,7 @@ create table if not exists usage_counts (
   expires_at timestamptz not null,
   primary key (key, period)
 );
+
+-- For price alerts: the lowest bill we last found, and the secret in the link that stops the emails.
+alter table leads add column if not exists lowest_bill double precision;
+alter table leads add column if not exists stop_key uuid not null default gen_random_uuid();

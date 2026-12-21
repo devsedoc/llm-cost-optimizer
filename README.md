@@ -38,6 +38,7 @@ The other features need keys. Run `cp .env.example .env.local` and fill in the o
 | `DATABASE_URL` | Share links and usage limits. The other two need it as well. | A free database at [Neon](https://neon.tech). Then run `npm run db:setup`. |
 | `GEMINI_API_KEY` | The box that fills in the form from plain English | Free from [Google AI Studio](https://aistudio.google.com/apikey) |
 | `SMTP_URL`, `EMAIL_FROM` | Emailing a report | Any mail service that supports SMTP |
+| `CRON_SECRET` | The daily price alerts, only on Vercel | Any long random text you make up |
 
 **To deploy,** import the repository in [Vercel](https://vercel.com), add the same variables and press Deploy. Every push to `main` updates the site.
 
@@ -59,7 +60,7 @@ Five choices where I gave something up.
 
 ## What's missing
 
-- **Price alerts aren't sent.** People with a small bill can sign up, and the sign-up is saved, but nothing sends the alert yet.
+- **Price alerts depend on me updating the prices.** Every day the site works out each signed-up bill again and emails people whose bill can go lower. It uses the prices in this repository, which I check by hand, so an alert is only as quick as I am.
 - **Savings can look too good.** Moving off an old model can cut the list price by over 90%. Benchmark scores can't show how a new model handles your work, so the report says how much depends on switching and asks you to test first.
 - **There are no browser tests.** I checked the pages by hand. [TESTS.md](TESTS.md) lists what is automated.
 - **It doesn't cover per-person plans** such as Copilot or Claude Pro.

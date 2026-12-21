@@ -14,6 +14,7 @@ flowchart LR
     reports[POST /api/reports]
     leads[POST /api/leads]
     public["/r/:id page and preview image"]
+    alerts[GET /api/alerts, once a day]
   end
   gemini[Gemini API]
   db[(Postgres on Neon)]
@@ -27,6 +28,7 @@ flowchart LR
   leads --> mail
   intake -. limits .-> db
   db --> public
+  db --> alerts --> mail
 ```
 
 The calculator runs in the browser. The server is only needed to read plain English, save a report, send an email or show a shared link. If Gemini, the database and the mail server all stop, a visitor can still fill in the form and see their saving.
@@ -44,6 +46,16 @@ The calculator runs in the browser. The server is only needed to read plain Engl
 5. **Result.** A saved report stores the workload, not the result. Opening a link works the numbers out again with the current prices and code.
 
 That last choice keeps the database small and lets a fix reach old reports. The cost is that a shared number can change when a price does.
+
+## Price alerts
+
+Someone whose bill is already low can ask to hear when it could go lower. Vercel calls `/api/alerts` once a day. It works out each of those bills again with the prices in the code and compares it with the last one.
+
+- **An email needs a real drop:** at least 5% and at least $1 a month. Smaller drops aren't thrown away, so they can add up to an email later.
+- **A price rise is remembered but not emailed.** The next drop is measured from the higher bill.
+- **Nobody gets the same alert twice.** The new bill is saved before the email goes out, and only one run can save it. If sending fails, the old bill is put back and it tries again the next day.
+- **At most 40 alerts a day,** so they can't use up the 90 emails that people asking for a report also need.
+- **Every alert has a link to stop.** Opening it only shows a button, because mail scanners open links. Pressing the button deletes that address from the list.
 
 ## Why this stack
 
