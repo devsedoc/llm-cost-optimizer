@@ -1,6 +1,6 @@
 # Tests
 
-111 automated tests in 7 files. They need no API key, database or internet, because Gemini, Postgres and the mail server are replaced with fakes.
+111 automated tests in 8 files. They need no API key, database or internet, because Gemini, Postgres and the mail server are replaced with fakes.
 
 ## How to run them
 
