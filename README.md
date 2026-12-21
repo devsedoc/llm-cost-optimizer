@@ -4,6 +4,8 @@ ModelThrift shows a startup what it pays for LLM APIs each month, what it could 
 
 **Live site:** https://modelthrift.vercel.app
 
+**Demo video (1 min):** https://www.youtube.com/watch?v=AaVxza98kHQ
+
 ## What it looks like
 
 **1. Describe your use of AI.** The bill adds up as you type.
