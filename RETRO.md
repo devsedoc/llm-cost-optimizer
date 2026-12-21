@@ -46,7 +46,7 @@ The prompt already told it to leave the quote empty for vague words. I could hav
 
 So the fix is one rule in code: an amount only counts as stated if the quote has a digit in it. "har baar" has no digit, so the 80% is now marked as a guess.
 
-The prompt's wording hasn't changed since the first version. What evolved was how much I trust its answer. It still sometimes marks a real value as a guess, when the AI rewords its quote. I accept that, because checking a correct number costs a few seconds and trusting a wrong one ruins the report.
+What evolved most was how much I trust its answer. The wording only changed on Day 4, when the same description gave three different bills. The prompt now sets the typical sizes, and code does one more sum the AI kept getting wrong. It still sometimes marks a real value as a guess, when the AI rewords its quote. I accept that, because checking a correct number costs a few seconds and trusting a wrong one ruins the report.
 
 ## 4. How I used AI tools
 
@@ -69,7 +69,7 @@ The lesson is the same both times: check that a thing really happened, and don't
 ## 5. Self-rating
 
 - **Discipline: 7/10.** I worked every day so far and kept an honest log, but I did too much on Day 2 and committed the first log a day late.
-- **Code quality: 7/10.** The calculator is typed, well tested and separate from the page, but there are no browser tests.
+- **Code quality: 7/10.** The calculator is typed, well tested and separate from the page, but the browser tests came last and cover only Chrome.
 - **Design sense: 7/10.** The itemised bill makes the cost easy to understand, but I needed a second look to see that the headline saving wasn't believable.
 - **Problem-solving: 7/10.** I fixed the AI's false claims with a rule in code and not a longer prompt, but I only found them once I tested with the real model.
 - **Product thinking: 6/10.** I changed the product because of what people told me, but I asked three relatives who use coding tools, and I should have found people who pay for an API first.

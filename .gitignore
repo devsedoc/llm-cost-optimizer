@@ -43,3 +43,7 @@ next-env.d.ts
 
 # vitest reports
 /.vitest/
+
+# playwright
+/test-results/
+/playwright-report/

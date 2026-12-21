@@ -1,6 +1,6 @@
 # Tests
 
-111 automated tests in 8 files. They need no API key, database or internet, because Gemini, Postgres and the mail server are replaced with fakes.
+123 automated tests: 114 in 8 files for the code, and 9 that click through the site in Chrome. They need no API key, database or internet, because Gemini, Postgres and the mail server are replaced with fakes.
 
 ## How to run them
 
@@ -9,7 +9,10 @@ npm install
 npm test                           # everything, in a few seconds
 npx vitest run tests/engine.test.ts  # one file
 npx vitest run -t "double-counting"  # tests with these words in the name
+npm run test:browser               # builds the site and clicks through it, about 30 seconds
 ```
+
+The browser tests use the Google Chrome already on your computer.
 
 GitHub runs all of them, with lint and type checks, on every push to `main`.
 
@@ -40,15 +43,18 @@ GitHub runs all of them, with lint and type checks, on every push to `main`.
 | never beats the full saving, and equals it when no model changes | The two savings on the page never disagree |
 | points large savings to Meterline and says so when there is little to save | The over $1,000 and under $50 messages |
 
-## Checking the AI's output: `tests/intake.test.ts` (32)
+## Checking the AI's output: `tests/intake.test.ts` (35)
 
-**Reading the reply (18)**
+**Reading the reply (21)**
 
 | Test | What it covers |
 | --- | --- |
 | turns a reply into a form row the engine accepts, converting days to months | A good reply |
 | marks a value as a guess when its quote is empty or isn't in the description | The AI can't pass off a guess as the visitor's own number |
 | handles a listed model named in full, a model that isn't listed, only the brand, a skipped word, words in another order, an amount from vague words, waiting described without a number (7 tests) | When a value counts as stated and when it's a guess |
+| adds two pages of instructions to a typical chat and works out the share that repeats | The sum the AI used to get wrong |
+| doesn't add instructions to a total the visitor gave | Nothing counted twice |
+| keeps a percentage the visitor gave | The visitor's number wins |
 | accepts a reply that found no workload | "What's the weather?" gives no rows |
 | rejects text that isn't JSON, a cut-off reply, a made-up model, a number sent as text, a percentage over 100, a missing field, more requests than the form allows, too many lines (8 tests) | Bad output never reaches the form |
 
@@ -132,12 +138,31 @@ GitHub runs all of them, with lint and type checks, on every push to `main`.
 | stops the AI for everyone at the daily budget, until the next day | The $5 cap |
 | assumes more input than the longest request can hold, so $5 is a real cap | The sums behind the cap |
 
+## In the browser: `tests/browser/site.spec.ts` (9)
+
+These run against the production build. Replies from the API are faked in the browser, and the server gets made-up settings, so nothing real can be reached. Every test also fails if the page throws an error.
+
+| Test | What it covers |
+| --- | --- |
+| adds up the bill while someone types, and keeps the form after a reload | A bill checked by hand, and saved work |
+| explains a bad number and leaves it out of the bill | The error message, also for screen readers |
+| goes from the example to a report with the right savings | The main path through the site |
+| fills in the form from a description and marks the guess | The plain-English box |
+| still works by hand when the AI is down | The form doesn't depend on Gemini |
+| creates a share link | The share button |
+| emails the report once the address is valid | The email form |
+| explains a broken share link | The "not found" page |
+| fits a phone without scrolling sideways | A 360-pixel-wide screen |
+
+To check that these tests can fail, I broke the share button, the saving of the form and the guess marks. The three tests that cover them failed.
+
 ## Checked by hand, not automatically
 
 - The real Gemini model on 11 descriptions, with `npm run try-intake`. It isn't in CI because it needs a key and the answers vary.
+- One description sent to the real model 8 times, on 22 December 2026. The numbers were the same each time.
 - Filling in the form, sharing and emailing on the live site, on 20 December 2026.
 - Eight email requests sent at once against the real database. Exactly five got through.
 - Price alerts, from sign-up to stopping them, against the real database with a pretend mail server.
 - Lighthouse on mobile, against the live site, on 21 December 2026. Performance was 93 on the home page and 99 on a shared report. Accessibility and best practices were 100 on both.
 
-There are no automated browser tests, so a broken button would get past CI.
+The browser tests use Chrome only, and they don't open a real shared report, because that page reads the database on the server.
