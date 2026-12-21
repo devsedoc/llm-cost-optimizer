@@ -120,6 +120,6 @@ GitHub runs all of them, with lint and type checks, on every push to `main`.
 - The real Gemini model on 11 descriptions, with `npm run try-intake`. It isn't in CI because it needs a key and the answers vary.
 - Filling in the form, sharing and emailing on the live site, on 20 December 2026.
 - Eight email requests sent at once against the real database. Exactly five got through.
-- Lighthouse on mobile, against the live site.
+- Lighthouse on mobile, against the live site, on 21 December 2026. Performance was 93 on the home page and 99 on a shared report. Accessibility and best practices were 100 on both.
 
 There are no automated browser tests, so a broken button would get past CI.
