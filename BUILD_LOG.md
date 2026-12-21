@@ -35,3 +35,15 @@
 **Stuck on:** Deciding what to do about the 98%. I checked that it follows from the list prices and the model ratings, so I left the maths alone and changed how the page explains it.
 
 **Tomorrow:** Record the demo video, add its link to the README, and add browser tests.
+
+## Day 4 — 2026-12-22
+
+**Hours worked:** 3
+
+**Shipped today:** Fixed the plain-English box giving different numbers for the same text. The prompt now sets typical sizes for each kind of work, and code adds up the lengths instead of the AI. My demo description gave the same numbers 8 times out of 8 on my laptop and 3 out of 3 on the live site. Recorded and edited the demo video and added it to the README. Added 9 browser tests that click through the site in Chrome, written on the evening of 21 December. They now run on GitHub with every push. Checked the project against the assignment again and added the AI's output schema to PROMPTS.md, which was missing. Measured the cost of an AI call again after the prompt change: about $0.0012, in 3.5 to 6.1 seconds. 123 tests pass: 114 for the code and 9 in the browser. Assumption I made: the typical sizes, such as 700 tokens in for a chat message, are my own estimates, so the form marks them as guesses.
+
+**Learned:** Testing something once doesn't show whether it's steady. I had tried 11 descriptions on the real model, but each only once, so I never saw the answers change. Using the site like a visitor showed it straight away.
+
+**Stuck on:** The demo numbers kept changing between recordings. The same text gave bills of $2,182, $2,475 and $847. The bill's maths was right, but the AI was choosing different typical values. Clearer rules made the answers steady, but it still added the lengths up wrong, so I moved that sum into code. The longer prompt then went past the size my $5 daily cap allows for, and a test caught it, so I shortened the prompt.
+
+**Tomorrow:** Check the prices again and try to talk to someone who pays for an API by the token.
