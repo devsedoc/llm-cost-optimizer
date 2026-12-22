@@ -66,6 +66,8 @@ Five choices where I gave something up.
 - **Savings can look too good.** Moving off an old model can cut the list price by over 90%. Benchmark scores can't show how a new model handles your work, so the report says how much depends on switching and asks you to test first.
 - **The browser tests cover Chrome only.** I haven't tested the site in Safari or Firefox. [TESTS.md](TESTS.md) lists what is automated.
 - **It doesn't cover per-person plans** such as Copilot or Claude Pro.
+- **Email goes through Gmail, not Resend, Postmark or SES.** Without my own domain, Resend only delivers to its owner. The site sends at most 90 a day, to stay inside free sending limits. Any SMTP service can replace it by changing two settings.
+- **DeepSeek and Groq have no middle model.** Each publishes prices for only two suitable models. [PRICING_SOURCES.md](PRICING_SOURCES.md) explains why.
 
 ## More
 
