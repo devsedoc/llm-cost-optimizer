@@ -1,6 +1,6 @@
 # Customer conversations
 
-I asked three people the same ten questions on 19 and 20 December 2026. All three are family, so they had a reason to be kind. They replied in writing. These weren't the live 10 to 15 minute calls I'd want, and I didn't get to ask follow-up questions. Quotes are copied from their messages. All three agreed to be quoted, and I've left out company names.
+I asked three people the same ten questions on 19 and 20 December 2026. All three are family, so they had a reason to be kind. They replied in writing. On 23 December I asked D.S. a second round of questions. These weren't the live 10 to 15 minute calls I'd want, and only D.S. got follow-up questions. Quotes are copied from their messages. All three agreed to be quoted, and I've left out company names.
 
 **None of them clearly matches the user I built this for**, who pays for a model by the token inside a product. All three described coding tools. Finding someone who does match is the first thing I'd do next.
 
@@ -49,18 +49,20 @@ She gave a rough guess for requests and tokens, then said she had no confirmed f
 ## 3. D.S., head of engineering (my brother)
 
 - **Company:** growth stage, 80 to 100 people, 15 to 20 of them engineers
-- **AI spend:** ₹65,000 to ₹70,000 a month on tools for the engineering team, "excluding AI infrastructure costs"
+- **AI spend:** ₹65,000 to ₹70,000 a month for the engineering team, "excluding AI infrastructure costs". About ₹50,000 of that is tool subscriptions and ₹15,000 to ₹20,000 is direct API use
 - **Uses it for:** coding, architecture, documentation, QA automation and more, with Claude, GPT models, Claude Code, Codex and Cursor
 
-He is the only one of the three who knew what a whole team spends. His surprise came in a November cost review, "when Claude alone accounted for nearly 90% of our AI tool expenditure." The team has tried other plans, other tools and open-source models. The cost is easier to predict now, but he hasn't measured what was saved.
+He is the only one of the three who knew what a whole team spends. His surprise came in a November cost review, "when Claude alone accounted for nearly 90% of our AI tool expenditure."
 
 > "We track monthly expenditure but lack consolidated visibility into token consumption and cost per task across providers."
 
-To believe a 40% claim he'd want "a pilot using our actual workloads, transparent calculations and measurable savings". Lock-in and not being shown how the savings are made would stop him.
+To believe a 40% claim he'd want "a pilot using our actual workloads, transparent calculations and measurable savings".
 
-**Most surprising:** the head of engineering can see the bill but not the tokens behind it. My form asks for tokens per request as if everyone does.
+**Follow-up on 23 December.** I asked him the questions again, mainly the ones about caching and cheaper models. The team doesn't plan caching or batch: "Most of our usage is through ready-made tools, so we don't control those settings directly." He'd move "documentation, basic test cases, simple code and summaries" to a cheaper model and keep "architecture, hard debugging and complex coding on the stronger models." What would stop a switch: "Data privacy concerns, weaker output, slower replies, integration effort, vendor lock-in, and unclear savings calculations."
 
-**What it changed:** the form now tells people who don't know their token numbers how to work them out from their provider's usage page. I didn't learn what is in the "AI infrastructure costs" he left out. That may be the part this tool is for, and it's the first thing I'd ask him next.
+**Most surprising:** the head of engineering can see the bill but not the tokens behind it.
+
+**What it changed:** the form now tells people who don't know their token numbers how to work them out from their provider's usage page. The follow-up showed that only the ₹15,000 to ₹20,000 of direct API use is something this tool can work on. The subscriptions are outside it, and I haven't changed the product for that.
 
 ## What I'd take from all three
 

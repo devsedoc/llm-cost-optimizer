@@ -50,12 +50,12 @@
 
 ## Day 5 — 2026-12-23
 
-**Hours worked:** 2
+**Hours worked:** 3
 
-**Shipped today:** On the evening of 22 December I checked every price again on each provider's own page, including the batch, long-context and caching rates, not just the main table. All 25 models still match, so no numbers changed. The site now says prices were checked on 22 December. Google moved its pricing page to Google AI Studio, so the source link points there now. Added notes for three changes I found: OpenAI now marks GPT-4o, GPT-4o mini and GPT-4.1 as deprecated; Anthropic released Claude Opus 5.6 and Sonnet 5.6 at the same prices as the 5.5 models; and Google lists a new Gemini Hydrogen at the same price as Gemini Helium. 123 tests pass: 114 for the code and 9 in the browser.
+**Shipped today:** On the evening of 22 December I checked every price again on each provider's own page, including the batch, long-context and caching rates, not just the main table. All 25 models still match, so no numbers changed. The site now says prices were checked on 22 December. Google moved its pricing page to Google AI Studio, so the source link points there now. Added notes for three changes I found: OpenAI now marks GPT-4o, GPT-4o mini and GPT-4.1 as deprecated; Anthropic released Claude Opus 5.6 and Sonnet 5.6 at the same prices as the 5.5 models; and Google lists a new Gemini Hydrogen at the same price as Gemini Helium. 123 tests pass: 114 for the code and 9 in the browser. On 23 December I checked the submission against the assignment and asked D.S. a second round of questions about caching, cheaper models and what would stop him switching. His answers are now in CUSTOMER_CONVERSATIONS.md.
 
 **Learned:** A price check takes longer than reading the main table. Most of the OpenAI prices sit behind the batch and long-context switches on the page, and Anthropic's batch prices are far down the page, so I had to open each view to be sure.
 
 **Stuck on:** Whether to add the new Claude and Gemini models. Each one needs a benchmark score before the engine can recommend it, and adding them changes "25 models" in the README, the landing copy and the docs. Their prices are the same as models already in the app, so the savings don't change. With two days left I wrote notes instead and kept the 5.5 models, which have scores.
 
-**Tomorrow:** Talk to someone who pays for an API by the token, do a last check against the assignment, and submit.
+**Tomorrow:** Look again for someone who pays for an API inside their own product, add CRON_SECRET in Vercel, and submit.
