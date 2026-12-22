@@ -204,8 +204,11 @@ function describeSwitch(from: Model, to: Model): string {
 
 function reasonFor(lever: Lever, line: WorkloadLine, after: Plan): string {
   switch (lever) {
-    case "model":
-      return `${after.model.name} is the cheapest model we rate ${LOWEST_TIER[line.quality]} or better for this work.`;
+    case "model": {
+      const tier = LOWEST_TIER[line.quality];
+      const allowed = tier === "frontier" ? tier : `${tier} or better`;
+      return `${after.model.name} is the cheapest model we rate ${allowed} for this work.`;
+    }
     case "caching":
       return `${Math.round(line.repeatedPrefixPercent)}% of your input repeats, and cached tokens cost less than new ones.`;
     case "batch":

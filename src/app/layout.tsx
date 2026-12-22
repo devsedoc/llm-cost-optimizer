@@ -14,9 +14,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "Find out what your AI bill should be. Enter what you use today and see which changes would lower it.";
+
 export const metadata: Metadata = {
   title: SITE_NAME,
-  description: "Find out what your AI bill should be. Enter what you use today and see which changes would lower it.",
+  description,
+  openGraph: { title: SITE_NAME, description, type: "website", siteName: SITE_NAME },
+  twitter: { card: "summary", title: SITE_NAME, description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
