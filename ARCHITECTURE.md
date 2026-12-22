@@ -41,7 +41,7 @@ The calculator runs in the browser. The server is only needed to read plain Engl
 4. **Savings.** `src/lib/engine.ts` applies five changes in a fixed order: cheaper model, caching, batch, routing, committed volume. Each saving is measured on what's left after the one before it, so nothing is counted twice and they add up to the total. The order follows what depends on what:
    - **Model first.** Caching and batch prices belong to a model, so savings on a model you're about to leave aren't real.
    - **Caching, then batch.** Both lower the token price on the chosen model.
-   - **Routing.** Moving easy requests only helps if the small model beats the price that's left.
+   - **Routing.** Moving easy requests only helps if the small model beats the price that's left. With today's prices it rarely does for "good enough is fine", because the first step already picks the cheapest model rated strong, and the models rated basic are seldom cheaper than that. It matters for "must stay frontier", where the report shows it as an optional extra, outside the total.
    - **Committed volume last.** It skips batch and cached tokens, which already have a discount.
 5. **Result.** A saved report stores the workload, not the result. Opening a link works the numbers out again with the current prices and code.
 

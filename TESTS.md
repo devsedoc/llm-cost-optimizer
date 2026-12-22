@@ -163,6 +163,6 @@ To check that these tests can fail, I broke the share button, the saving of the 
 - Filling in the form, sharing and emailing on the live site, on 20 December 2026.
 - Eight email requests sent at once against the real database. Exactly five got through.
 - Price alerts, from sign-up to stopping them, against the real database with a pretend mail server.
-- Lighthouse on mobile, against the live site, on 21 December 2026. Performance was 93 on the home page and 99 on a shared report. Accessibility and best practices were 100 on both.
+- Lighthouse on mobile, against the live site, on 23 December 2026. Performance was 94 on the home page and 100 on a shared report. Accessibility and best practices were 100 on both.
 
 The browser tests use Chrome only, and they don't open a real shared report, because that page reads the database on the server.
