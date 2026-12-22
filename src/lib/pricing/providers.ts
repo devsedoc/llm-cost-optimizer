@@ -1,7 +1,7 @@
 import type { Provider } from "./types";
 
 /** The day every price in models.ts was read from the provider's own page. */
-export const PRICES_CHECKED_ON = "2026-12-19";
+export const PRICES_CHECKED_ON = "2026-12-22";
 
 export const PROVIDERS: Provider[] = [
   {
@@ -16,6 +16,7 @@ export const PROVIDERS: Provider[] = [
       "Cache write is the 30-minute write rate, the cheaper of the two published.",
       "Requests above 272,000 input tokens pay the long-context rate on every token.",
       "No cached batch rate is listed for GPT-4o, GPT-4o mini or GPT-4.1, so the engine applies none.",
+      "OpenAI now marks GPT-4o, GPT-4o mini and GPT-4.1 as deprecated. You can still enter them as your current model, and the engine never recommends them.",
     ],
   },
   {
@@ -32,12 +33,13 @@ export const PROVIDERS: Provider[] = [
       "Batch is 50% off and stacks with caching, so batch cache prices are half the standard ones.",
       "Claude Haiku 5.5 costs more for prompts over 100,000 tokens.",
       "The newest models can cache prefixes from 512 tokens. The engine uses 1,024, and 4,096 for Haiku 4.5.",
+      "Claude Opus 5.6 and Sonnet 5.6 are listed at the same prices as Opus 5.5 and Sonnet 5.5. The engine keeps the 5.5 models because they have benchmark scores, so the savings are the same.",
     ],
   },
   {
     id: "google",
     name: "Google Gemini",
-    pricingUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+    pricingUrl: "https://aistudio.google.com/docs/pricing",
     supportingUrls: [
       "https://aistudio.google.com/docs/caching",
     ],
@@ -47,6 +49,7 @@ export const PROVIDERS: Provider[] = [
       "Gemini 2.5 Flash-Lite cached reads cost the same in batch as in standard.",
       "Hourly cache storage fees on the Flash-Lite models are not modelled.",
       "Gemini 3.6 and 3.8 Flash are left out because their prices double on 2027-01-01.",
+      "Gemini Hydrogen is listed at the same prices as Gemini Helium and is not in the engine yet.",
     ],
   },
   {
