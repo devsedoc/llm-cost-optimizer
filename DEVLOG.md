@@ -37,6 +37,7 @@ I added this file on 24 December, when I saw that the submission form asks for i
 ## Day 6 — 2026-12-24
 
 - **Added this file.** The assignment form lists it as required and my repo didn't have it.
+- **Set CRON_SECRET in Vercel.** The alert job refuses every call without it, so it had never run on the live site.
 - **No change to the app.**
 
 ## Known problems

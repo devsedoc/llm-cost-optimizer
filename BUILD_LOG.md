@@ -59,3 +59,15 @@
 **Stuck on:** Whether to add the new Claude and Gemini models. Each one needs a benchmark score before the engine can recommend it, and adding them changes "25 models" in the README, the landing copy and the docs. Their prices are the same as models already in the app, so the savings don't change. With two days left I wrote notes instead and kept the 5.5 models, which have scores.
 
 **Tomorrow:** Look again for someone who pays for an API inside their own product, add CRON_SECRET in Vercel, and submit.
+
+## Day 6 — 2026-12-24
+
+**Hours worked:** 2
+
+**Shipped today:** Compared the repo with the submission form and found that DEVLOG.md was missing. Wrote it from the commits and this log, and it says that it was added today. Set CRON_SECRET in Vercel, which the daily price alerts need. Until today it wasn't set, so the live site turned away every daily run and no alert could have been sent. Checked that the live site, the demo video and the public repo all open. No change to the app. 123 tests still pass.
+
+**Learned:** Tests passing doesn't mean a feature is running. The price alerts were tested and deployed on 21 December, but the live site was missing a setting, and nothing on the page showed it. I should have checked the live job on the day I built it.
+
+**Stuck on:** The three people I asked are family and replied in writing, and none of them pays by the token inside a product. I didn't find anyone who does. CUSTOMER_CONVERSATIONS.md says so.
+
+**Tomorrow:** The assignment is due today. Next I'd talk to someone who pays for an API inside their own product, and let visitors compare two models on their own requests.
