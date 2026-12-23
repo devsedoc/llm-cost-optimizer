@@ -81,4 +81,5 @@ Five choices where I gave something up.
 | [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) | What three people told me |
 | [GTM.md](GTM.md), [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md), [METRICS.md](METRICS.md), [LANDING_COPY.md](LANDING_COPY.md) | The business side |
 | [BUILD_LOG.md](BUILD_LOG.md) | What I did each day |
+| [DEVLOG.md](DEVLOG.md) | The technical changes behind each day |
 | [RETRO.md](RETRO.md) | What went wrong, what I changed my mind on, and how I used AI tools |
