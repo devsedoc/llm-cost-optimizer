@@ -2,21 +2,21 @@
 
 :root {
   color-scheme: light dark;
-  --page: light-dark(#f2f4f3, #141615);
-  --field: light-dark(#ffffff, #1b1e1d);
-  --raised: light-dark(#e6eae8, #242827);
-  --ink: light-dark(#171b1a, #eceeed);
-  --muted: light-dark(#59615e, #a0a8a5);
-  --line: light-dark(#d5dad8, #2d3231);
-  --line-strong: light-dark(#858e8a, #727b78);
-  --accent: light-dark(#0b6b50, #5fcfa9);
+  --page: light-dark(#f8f1e4, #231a14);
+  --field: light-dark(#fffcf5, #2d221b);
+  --raised: light-dark(#efe4d0, #3a2d23);
+  --ink: light-dark(#2b1d13, #f6ecdf);
+  --muted: light-dark(#6b5747, #c2ae9b);
+  --line: light-dark(#e2d4bd, #46372c);
+  --line-strong: light-dark(#94806b, #91796a);
+  --accent: light-dark(#96450b, #f4b54e);
   --danger: light-dark(#b3261e, #ff9a91);
 
   /* The bill is printed on paper, so it looks the same in light and dark. */
   --bill-paper: #fffefa;
-  --bill-ink: #1b1f1d;
-  --bill-muted: #5f6562;
-  --bill-line: #dcddd6;
+  --bill-ink: #2b1d13;
+  --bill-muted: #6b5a4c;
+  --bill-line: #e4dccb;
 }
 
 @theme inline {

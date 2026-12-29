@@ -9,10 +9,10 @@ function page(status: number, title: string, body: string) {
 <meta name="viewport" content="width=device-width">
 <meta name="robots" content="noindex">
 <title>${title} | ${SITE_NAME}</title>
-<body style="font:16px/1.5 system-ui,sans-serif;color:#171b1a;max-width:34rem;margin:4rem auto;padding:0 1rem">
+<body style="font:16px/1.5 system-ui,sans-serif;color:#2b1d13;max-width:34rem;margin:4rem auto;padding:0 1rem">
 <h1 style="font-size:1.5rem;font-weight:500">${title}</h1>
 ${body}
-<p><a href="/" style="color:#0b6b50">Go to ${SITE_NAME}</a></p>
+<p><a href="/" style="color:#96450b">Go to ${SITE_NAME}</a></p>
 </body>
 </html>`;
   return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8" } });
@@ -31,7 +31,7 @@ export async function GET(request: Request) {
   return page(
     200,
     "Stop price alerts?",
-    `<form method="post"><button style="font:inherit;padding:.6rem 1rem;border:0;border-radius:8px;background:#0b6b50;color:#fff">Stop the emails</button></form>`,
+    `<form method="post"><button style="font:inherit;padding:.6rem 1rem;border:0;border-radius:8px;background:#96450b;color:#fff">Stop the emails</button></form>`,
   );
 }
 

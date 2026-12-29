@@ -52,14 +52,14 @@ export function alertEmail(before: number, now: number, link: string, stopLink: 
 
 function layout(subject: string, paragraphs: string[], link: string, footer: string, stopLink?: string) {
   const stop = stopLink ? [`Stop these emails: ${stopLink}`] : [];
-  const stopHtml = stopLink ? ` <a href="${stopLink}" style="color:#59615e">Stop these emails</a>` : "";
+  const stopHtml = stopLink ? ` <a href="${stopLink}" style="color:#6b5747">Stop these emails</a>` : "";
   return {
     subject,
     text: [...paragraphs, `Your report: ${link}`, footer, ...stop].join("\n\n"),
-    html: `<div style="font-family:system-ui,sans-serif;font-size:16px;line-height:1.5;color:#171b1a;max-width:34rem">
+    html: `<div style="font-family:system-ui,sans-serif;font-size:16px;line-height:1.5;color:#2b1d13;max-width:34rem">
 ${paragraphs.map((text) => `<p>${text}</p>`).join("\n")}
-<p><a href="${link}" style="color:#0b6b50">Open your report</a></p>
-<p style="font-size:14px;color:#59615e">${footer}${stopHtml}</p>
+<p><a href="${link}" style="color:#96450b">Open your report</a></p>
+<p style="font-size:14px;color:#6b5747">${footer}${stopHtml}</p>
 </div>`,
   };
 }

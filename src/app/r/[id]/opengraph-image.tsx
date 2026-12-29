@@ -9,7 +9,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // The light theme from globals.css. Image rendering can't read CSS variables.
-const COLORS = { page: "#f2f4f3", ink: "#171b1a", muted: "#59615e", accent: "#0b6b50", paper: "#fffefa" };
+const COLORS = { page: "#f8f1e4", ink: "#2b1d13", muted: "#6b5747", accent: "#96450b", paper: "#fffefa" };
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const lines = await findReport((await params).id);
